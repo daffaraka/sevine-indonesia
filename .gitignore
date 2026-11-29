@@ -22,6 +22,7 @@ coverage/
 dist/
 build/
 /public/build
+/public/build.zip
 /public/hot
 
 # Laravel
