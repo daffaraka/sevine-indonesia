@@ -10,7 +10,7 @@ export function useAdminProductTable(products: AdminProductItem[], externalSearc
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [pageSize, setPageSize] = useState<number>(5);
+  const [pageSize, setPageSize] = useState<number>(10);
 
   useEffect(() => {
     setSearchQuery(externalSearch);
