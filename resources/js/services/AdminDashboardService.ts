@@ -335,6 +335,13 @@ export const INITIAL_ADMIN_ROLES: AdminRoleItem[] = [
   },
 ];
 
+export function formatExportDateStamp(date: Date = new Date()): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 export function exportRowsToCsv(
   filename: string,
   headers: string[],
@@ -356,4 +363,32 @@ export function exportRowsToCsv(
   link.click();
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
+}
+
+export async function exportRowsToExcel(
+  baseFilename: string,
+  sheetName: string,
+  headers: string[],
+  rows: string[][],
+): Promise<string> {
+  const XLSX = await import('xlsx');
+  const dateStamp = formatExportDateStamp();
+  const cleanBase = baseFilename.replace(/\.(xlsx|xls|csv)$/i, '');
+  const filename = `${cleanBase}-${dateStamp}.xlsx`;
+
+  const worksheet = XLSX.utils.aoa_to_sheet([headers, ...rows]);
+  worksheet['!cols'] = headers.map((header, colIdx) => {
+    const maxCellLength = rows.reduce((maxLen, row) => {
+      const cellText = String(row[colIdx] ?? '');
+      return Math.max(maxLen, cellText.length);
+    }, header.length);
+    return { wch: Math.min(Math.max(maxCellLength + 4, 12), 60) };
+  });
+  worksheet['!rows'] = [{ hpt: 24 }];
+
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, worksheet, sheetName.slice(0, 31));
+  XLSX.writeFile(workbook, filename);
+
+  return filename;
 }
