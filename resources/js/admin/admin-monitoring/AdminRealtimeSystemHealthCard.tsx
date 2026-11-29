@@ -26,7 +26,7 @@ export const AdminRealtimeSystemHealthCard: React.FC<AdminRealtimeSystemHealthCa
   const hasIssue = healthItems.some((item) => item.status !== 'normal');
 
   return (
-    <div className="bg-white rounded-xl border border-doff-border shadow-doff-sm p-5 space-y-4">
+    <div className="bg-white rounded-lg border border-doff-border shadow-doff-sm p-5 space-y-4">
       <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
         <div>
           <h3 className="font-bold text-doff-navy text-sm">
@@ -41,7 +41,7 @@ export const AdminRealtimeSystemHealthCard: React.FC<AdminRealtimeSystemHealthCa
         <button
           type="button"
           onClick={onRunHealthCheck}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-doff-border bg-slate-50 hover:bg-doff-navy hover:text-white text-doff-navy text-xs font-semibold transition-colors cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-doff-border bg-slate-50 hover:bg-doff-navy hover:text-white text-doff-navy text-xs font-semibold transition-colors cursor-pointer shrink-0"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span>Periksa</span>
@@ -52,12 +52,12 @@ export const AdminRealtimeSystemHealthCard: React.FC<AdminRealtimeSystemHealthCa
         {healthItems.map((item) => (
           <div
             key={item.id}
-            className="p-3 rounded-lg border border-slate-200/80 bg-slate-50/70 space-y-1"
+            className="p-3 rounded-md border border-slate-200/80 bg-slate-50/70 space-y-1"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-doff-navy">{item.serviceName}</span>
               <span
-                className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border shrink-0 ${
+                className={`px-2 py-0.5 rounded text-[10px] font-semibold border shrink-0 ${
                   STATUS_BADGE[item.status]
                 }`}
               >

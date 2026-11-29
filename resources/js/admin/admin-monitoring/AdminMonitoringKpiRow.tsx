@@ -29,10 +29,10 @@ export const AdminMonitoringKpiRow: React.FC<AdminMonitoringKpiRowProps> = ({
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div className="bg-white rounded-xl border border-doff-border p-4 shadow-doff-sm space-y-1.5">
+      <div className="bg-white rounded-lg border border-doff-border p-4 shadow-doff-sm space-y-1.5">
         <div className="flex items-center justify-between text-xs text-slate-500">
           <span className="font-medium">Sedang Membuka Website</span>
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-semibold border border-emerald-200">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-semibold border border-emerald-200">
             <span
               className={`w-1.5 h-1.5 rounded-full bg-emerald-500 ${
                 isLivePolling ? 'animate-pulse' : ''
@@ -47,10 +47,10 @@ export const AdminMonitoringKpiRow: React.FC<AdminMonitoringKpiRowProps> = ({
         </p>
       </div>
 
-      <div className="bg-white rounded-xl border border-doff-border p-4 shadow-doff-sm space-y-1.5">
+      <div className="bg-white rounded-lg border border-doff-border p-4 shadow-doff-sm space-y-1.5">
         <div className="flex items-center justify-between text-xs text-slate-500">
           <span className="font-medium">Pengunjung Hari Ini</span>
-          <span className="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[10px] font-semibold border border-blue-200">
+          <span className="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-semibold border border-blue-200">
             {visitorGrowth}
           </span>
         </div>
@@ -62,10 +62,10 @@ export const AdminMonitoringKpiRow: React.FC<AdminMonitoringKpiRowProps> = ({
         </p>
       </div>
 
-      <div className="bg-white rounded-xl border border-doff-border p-4 shadow-doff-sm space-y-1.5">
+      <div className="bg-white rounded-lg border border-doff-border p-4 shadow-doff-sm space-y-1.5">
         <div className="flex items-center justify-between text-xs text-slate-500">
           <span className="font-medium">Total Halaman Dibuka</span>
-          <span className="px-2 py-0.5 rounded-md bg-slate-100 text-doff-navy text-[10px] font-semibold border border-slate-200">
+          <span className="px-2 py-0.5 rounded bg-slate-100 text-doff-navy text-[10px] font-semibold border border-slate-200">
             {pageViewGrowth}
           </span>
         </div>
@@ -77,10 +77,10 @@ export const AdminMonitoringKpiRow: React.FC<AdminMonitoringKpiRowProps> = ({
         </p>
       </div>
 
-      <div className="bg-white rounded-xl border border-doff-border p-4 shadow-doff-sm space-y-1.5">
+      <div className="bg-white rounded-lg border border-doff-border p-4 shadow-doff-sm space-y-1.5">
         <div className="flex items-center justify-between text-xs text-slate-500">
           <span className="font-medium">Minat &amp; Aksi Pengunjung</span>
-          <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 text-[10px] font-semibold border border-amber-200">
+          <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[10px] font-semibold border border-amber-200">
             Hari Ini
           </span>
         </div>

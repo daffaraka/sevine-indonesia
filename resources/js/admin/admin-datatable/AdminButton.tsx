@@ -46,7 +46,7 @@ export const AdminButton: React.FC<AdminButtonProps> = ({
   return (
     <button
       type="button"
-      className={`inline-flex items-center justify-center gap-1.5 rounded-md font-sans tracking-wide cursor-pointer focus:outline-none focus:ring-2 focus:ring-doff-navy/20 disabled:opacity-50 disabled:cursor-not-allowed ${sizeStyles} ${variantStyles[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-1.5 rounded font-sans tracking-wide cursor-pointer focus:outline-none focus:ring-2 focus:ring-doff-navy/20 disabled:opacity-50 disabled:cursor-not-allowed ${sizeStyles} ${variantStyles[variant]} ${className}`}
       {...props}
     >
       {icon && <span className="shrink-0">{icon}</span>}

@@ -21,18 +21,18 @@ export const AdminCareerPreviewModal: React.FC<AdminCareerPreviewModalProps> = (
       isOpen={Boolean(career)}
       title={career?.title || 'Pratinjau Lowongan'}
       subtitle={career ? `${career.division} · ${career.employmentType}` : ''}
-      maxWidthClass="max-w-2xl"
+      maxWidthClass="max-w-3xl"
       onClose={onClose}
     >
       {career && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-100 text-doff-navy font-semibold">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-slate-100 text-doff-navy font-semibold">
               <MapPin className="w-3.5 h-3.5 text-doff-terracotta" />
               {career.location}
             </span>
             <span
-              className={`px-2.5 py-1 rounded font-bold text-[11px] ${
+              className={`px-2.5 py-1 rounded-sm font-bold text-[11px] ${
                 career.isActive
                   ? 'bg-emerald-50 text-emerald-700'
                   : 'bg-slate-100 text-slate-500'
@@ -42,7 +42,7 @@ export const AdminCareerPreviewModal: React.FC<AdminCareerPreviewModalProps> = (
             </span>
           </div>
 
-          <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
+          <div className="p-4 rounded-md bg-slate-50 border border-slate-200 space-y-2">
             <h4 className="text-xs font-bold text-doff-navy uppercase tracking-wider">
               Kualifikasi Pelamar
             </h4>
@@ -54,7 +54,7 @@ export const AdminCareerPreviewModal: React.FC<AdminCareerPreviewModalProps> = (
             />
           </div>
 
-          <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
+          <div className="p-4 rounded-md bg-slate-50 border border-slate-200 space-y-2">
             <h4 className="text-xs font-bold text-doff-navy uppercase tracking-wider">
               Tanggung Jawab Pekerjaan
             </h4>
@@ -71,7 +71,7 @@ export const AdminCareerPreviewModal: React.FC<AdminCareerPreviewModalProps> = (
               href={career.googleFormUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-doff-navy text-white text-xs font-bold rounded-lg hover:bg-doff-navydark transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-doff-navy text-white text-xs font-bold rounded-md hover:bg-doff-navydark transition-colors"
             >
               <span>Buka Form Pendaftaran (Google Form)</span>
               <ExternalLink className="w-3.5 h-3.5" />

@@ -19,7 +19,7 @@ export const AdminLiveActivityFeedCard: React.FC<AdminLiveActivityFeedCardProps>
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
       {/* Ringkasan Aksi Pengunjung Hari Ini */}
-      <div className="bg-white rounded-xl border border-doff-border shadow-doff-sm p-5 space-y-3">
+      <div className="bg-white rounded-lg border border-doff-border shadow-doff-sm p-5 space-y-3">
         <div className="pb-3 border-b border-slate-100">
           <h3 className="font-bold text-doff-navy text-sm">Aksi Pengunjung Hari Ini</h3>
           <p className="text-[11px] text-slate-500">
@@ -28,7 +28,7 @@ export const AdminLiveActivityFeedCard: React.FC<AdminLiveActivityFeedCardProps>
         </div>
 
         <div className="space-y-2.5 text-xs">
-          <div className="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200/80 flex items-center justify-between">
+          <div className="p-3 rounded-md bg-emerald-50/70 border border-emerald-200/80 flex items-center justify-between">
             <div>
               <p className="font-bold text-emerald-900">Hubungi WhatsApp (Kerja Sama)</p>
               <p className="text-[11px] text-emerald-700">
@@ -40,7 +40,7 @@ export const AdminLiveActivityFeedCard: React.FC<AdminLiveActivityFeedCardProps>
             </span>
           </div>
 
-          <div className="p-3 rounded-lg bg-sky-50/70 border border-sky-200/80 flex items-center justify-between">
+          <div className="p-3 rounded-md bg-sky-50/70 border border-sky-200/80 flex items-center justify-between">
             <div>
               <p className="font-bold text-sky-900">Kunjungi Toko Shopee (5 Brand)</p>
               <p className="text-[11px] text-sky-700">
@@ -52,7 +52,7 @@ export const AdminLiveActivityFeedCard: React.FC<AdminLiveActivityFeedCardProps>
             </span>
           </div>
 
-          <div className="p-3 rounded-lg bg-amber-50/70 border border-amber-200/80 flex items-center justify-between">
+          <div className="p-3 rounded-md bg-amber-50/70 border border-amber-200/80 flex items-center justify-between">
             <div>
               <p className="font-bold text-amber-900">Buka Formulir Lowongan Kerja</p>
               <p className="text-[11px] text-amber-700">
@@ -67,7 +67,7 @@ export const AdminLiveActivityFeedCard: React.FC<AdminLiveActivityFeedCardProps>
       </div>
 
       {/* Riwayat Perubahan Terbaru */}
-      <div className="lg:col-span-2 bg-white rounded-xl border border-doff-border shadow-doff-sm p-5 space-y-3">
+      <div className="lg:col-span-2 bg-white rounded-lg border border-doff-border shadow-doff-sm p-5 space-y-3">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div>
             <h3 className="font-bold text-doff-navy text-sm">Riwayat Perubahan Terbaru</h3>
@@ -75,7 +75,7 @@ export const AdminLiveActivityFeedCard: React.FC<AdminLiveActivityFeedCardProps>
               Daftar pembaruan data produk, lowongan kerja, dan kegiatan yang baru dilakukan tim.
             </p>
           </div>
-          <span className="px-2 py-0.5 rounded-md bg-slate-100 text-doff-navy font-mono text-[10px] font-semibold">
+          <span className="px-2 py-0.5 rounded bg-slate-100 text-doff-navy font-mono text-[10px] font-semibold">
             {activityLogs.length} aktivitas
           </span>
         </div>

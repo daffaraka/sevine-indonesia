@@ -9,11 +9,11 @@ interface TableActionButtonProps {
 }
 
 const VIEW_CLASS =
-  'p-1.5 rounded border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors cursor-pointer inline-flex items-center justify-center';
+  'p-1.5 rounded-sm border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors cursor-pointer inline-flex items-center justify-center';
 const EDIT_CLASS =
-  'p-1.5 rounded border border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100 transition-colors cursor-pointer inline-flex items-center justify-center';
+  'p-1.5 rounded-sm border border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100 transition-colors cursor-pointer inline-flex items-center justify-center';
 const DELETE_CLASS =
-  'p-1.5 rounded border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 transition-colors cursor-pointer inline-flex items-center justify-center';
+  'p-1.5 rounded-sm border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 transition-colors cursor-pointer inline-flex items-center justify-center';
 
 export const TableViewActionButton: React.FC<TableActionButtonProps> = ({
   title,

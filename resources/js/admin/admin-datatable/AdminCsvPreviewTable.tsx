@@ -9,14 +9,14 @@ interface AdminCsvPreviewTableProps {
 export const AdminCsvPreviewTable: React.FC<AdminCsvPreviewTableProps> = ({ rows }) => {
   if (rows.length === 0) {
     return (
-      <div className="p-6 text-center text-xs text-doff-muted border border-dashed border-doff-border rounded-lg bg-doff-subtle/40">
+      <div className="p-6 text-center text-xs text-doff-muted border border-dashed border-doff-border rounded-md bg-doff-subtle/40">
         Unggah file CSV atau tempel data di atas untuk melihat pratinjau validasi baris.
       </div>
     );
   }
 
   return (
-    <div className="border border-doff-border rounded-lg overflow-hidden">
+    <div className="border border-doff-border rounded-md overflow-hidden">
       <div className="max-h-60 overflow-auto">
         <table className="w-full text-left text-[11px]">
           <thead className="bg-doff-subtle text-doff-muted font-mono uppercase border-b border-doff-border sticky top-0">

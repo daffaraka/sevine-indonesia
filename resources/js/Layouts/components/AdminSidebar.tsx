@@ -55,7 +55,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         {/* Brand Header */}
         <div className="h-14 border-b border-slate-700/60 px-4 flex items-center justify-between shrink-0 bg-[#132238]">
           <div className="flex items-center gap-3 overflow-hidden">
-            <div className="w-9 h-9 rounded bg-white flex items-center justify-center shrink-0 shadow-sm overflow-hidden p-0.5">
+            <div className="w-9 h-9 rounded-sm bg-white flex items-center justify-center shrink-0 shadow-sm overflow-hidden p-0.5">
               <img
                 src="/assets/brands/logo-cv-sevine-indonesia.png"
                 alt="Logo CV. Sevine Indonesia"
@@ -102,7 +102,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         {/* Sidebar Footer */}
         <div className="p-3 border-t border-slate-700/60 shrink-0 flex items-center justify-between gap-2 bg-[#132238]">
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-7 h-7 rounded bg-blue-700 border border-blue-500 flex items-center justify-center font-mono text-xs font-semibold text-white shrink-0 shadow-2xs">
+            <div className="w-7 h-7 rounded-sm bg-blue-700 border border-blue-500 flex items-center justify-center font-mono text-xs font-semibold text-white shrink-0 shadow-2xs">
               {initials || 'AD'}
             </div>
             {!isCollapsed && (
@@ -119,7 +119,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                 onClick={onLogout}
                 title="Keluar (Logout)"
                 aria-label="Keluar dari Dashboard Admin"
-                className="p-1.5 rounded hover:bg-red-500/20 text-slate-400 hover:text-red-300 transition-colors cursor-pointer"
+                className="p-1.5 rounded-sm hover:bg-red-500/20 text-slate-400 hover:text-red-300 transition-colors cursor-pointer"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -128,7 +128,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
               type="button"
               onClick={onToggleCollapse}
               title={isCollapsed ? 'Perluas Sidebar' : 'Ciutkan Sidebar'}
-              className="hidden lg:flex p-1.5 rounded hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer"
+              className="hidden lg:flex p-1.5 rounded-sm hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer"
             >
               {isCollapsed ? (
                 <ChevronRight className="w-4 h-4" />

@@ -1,5 +1,6 @@
 import React from 'react';
 import { AdminProductItem } from '../../types/AdminDashboardTypes';
+import { AdminTooltip } from '../admin-shared/AdminTooltip';
 import { AdminDatatableTableRow } from './AdminDatatableTableRow';
 
 interface AdminDatatableTableProps {
@@ -27,6 +28,11 @@ export const AdminDatatableTable: React.FC<AdminDatatableTableProps> = ({
 }) => {
   const isAllSelected = items.length > 0 && items.every((item) => selectedIds.has(item.id));
 
+  const getSortSublabel = (field: 'sku' | 'name' | 'capacity') => {
+    if (sortField !== field) return undefined;
+    return sortOrder === 'asc' ? 'Aktif: Naik (A → Z)' : 'Aktif: Turun (Z → A)';
+  };
+
   return (
     <div className="overflow-x-auto bg-white">
       <table className="w-full text-left text-xs">
@@ -37,38 +43,59 @@ export const AdminDatatableTable: React.FC<AdminDatatableTableProps> = ({
                 type="checkbox"
                 checked={isAllSelected}
                 onChange={(e) => onToggleSelectAll(e.target.checked)}
-                className="rounded border-doff-border text-doff-navy focus:ring-0 focus:ring-offset-0 cursor-pointer"
+                className="rounded-sm border-doff-border text-doff-navy focus:ring-0 focus:ring-offset-0 cursor-pointer"
                 aria-label="Pilih Semua Baris"
               />
             </th>
             <th
-              className="p-3 font-semibold cursor-pointer hover:text-doff-navy select-none"
+              className="p-3 font-semibold cursor-pointer hover:text-doff-navy hover:bg-doff-subtle transition-colors select-none"
               onClick={() => onSort('sku')}
             >
-              SKU Kode {sortField === 'sku' ? (sortOrder === 'asc' ? '↑' : '↓') : '↕'}
+              <AdminTooltip
+                content="Klik SKU & Kategori untuk melakukan sorting"
+                sublabel={getSortSublabel('sku')}
+              >
+                <span>
+                  SKU &amp; Kategori {sortField === 'sku' ? (sortOrder === 'asc' ? '↑' : '↓') : '↕'}
+                </span>
+              </AdminTooltip>
             </th>
             <th
-              className="p-3 font-semibold cursor-pointer hover:text-doff-navy select-none"
+              className="p-3 font-semibold cursor-pointer hover:text-doff-navy hover:bg-doff-subtle transition-colors select-none"
               onClick={() => onSort('name')}
             >
-              Model &amp; Brand {sortField === 'name' ? (sortOrder === 'asc' ? '↑' : '↓') : '↕'}
+              <AdminTooltip
+                content="Klik Model & Brand untuk melakukan sorting"
+                sublabel={getSortSublabel('name')}
+              >
+                <span>
+                  Model &amp; Brand {sortField === 'name' ? (sortOrder === 'asc' ? '↑' : '↓') : '↕'}
+                </span>
+              </AdminTooltip>
             </th>
-            <th className="p-3 font-semibold">Kategori</th>
             <th className="p-3 font-semibold">Swatch Warna</th>
             <th
-              className="p-3 font-semibold cursor-pointer hover:text-doff-navy select-none"
+              className="p-3 font-semibold cursor-pointer hover:text-doff-navy hover:bg-doff-subtle transition-colors select-none"
               onClick={() => onSort('capacity')}
             >
-              Output Pabrik {sortField === 'capacity' ? (sortOrder === 'asc' ? '↑' : '↓') : '↕'}
+              <AdminTooltip
+                content="Klik Output Pabrik untuk melakukan sorting"
+                sublabel={getSortSublabel('capacity')}
+              >
+                <span>
+                  Output Pabrik{' '}
+                  {sortField === 'capacity' ? (sortOrder === 'asc' ? '↑' : '↓') : '↕'}
+                </span>
+              </AdminTooltip>
             </th>
             <th className="p-3 font-semibold">Status</th>
-            <th className="p-3 text-right">Aksi</th>
+            <th className="p-3 font-semibold text-left">Aksi</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-doff-border/70 font-mono bg-white">
           {items.length === 0 ? (
             <tr>
-              <td colSpan={8} className="p-8 text-center text-doff-muted font-sans">
+              <td colSpan={7} className="p-8 text-center text-doff-muted font-sans">
                 Tidak ada data produk yang sesuai kriteria filter.
               </td>
             </tr>

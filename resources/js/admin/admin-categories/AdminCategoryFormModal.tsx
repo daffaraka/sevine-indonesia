@@ -57,12 +57,12 @@ export const AdminCategoryFormModal: React.FC<AdminCategoryFormModalProps> = ({
       isOpen={isOpen}
       title={editingCategory ? 'Edit Kategori Produk' : 'Tambah Kategori Produk'}
       subtitle="Kategori ini otomatis tersedia pada filter & form produk."
-      maxWidthClass="max-w-md"
+      maxWidthClass="max-w-lg"
       onClose={onClose}
     >
       <form onSubmit={handleSubmit} className="space-y-4 text-xs">
         {error && (
-          <div className="p-2.5 rounded bg-red-50 border border-red-200 text-red-700 font-medium">
+          <div className="p-2.5 rounded-sm bg-red-50 border border-red-200 text-red-700 font-medium">
             {error}
           </div>
         )}
@@ -74,7 +74,7 @@ export const AdminCategoryFormModal: React.FC<AdminCategoryFormModalProps> = ({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Mis. Aksesoris Travel"
-            className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy"
+            className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy"
           />
         </div>
 
@@ -85,7 +85,7 @@ export const AdminCategoryFormModal: React.FC<AdminCategoryFormModalProps> = ({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Keterangan singkat jenis produk dalam kategori ini..."
-            className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy"
+            className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy"
           />
         </div>
 
@@ -94,7 +94,7 @@ export const AdminCategoryFormModal: React.FC<AdminCategoryFormModalProps> = ({
             type="checkbox"
             checked={isActive}
             onChange={(e) => setIsActive(e.target.checked)}
-            className="rounded border-doff-border text-doff-navy"
+            className="rounded-sm border-doff-border text-doff-navy"
           />
           <span className="font-medium text-doff-navy">Kategori aktif ditampilkan</span>
         </label>

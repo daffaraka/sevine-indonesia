@@ -6,6 +6,7 @@ import {
   BrandCategory,
 } from '../../types/AdminDashboardTypes';
 import { AdminButton } from './AdminButton';
+import { AdminCategorySearchFilter } from './AdminCategorySearchFilter';
 import { PublicSectionLink } from '../admin-shared/PublicSyncBadge';
 
 interface AdminDatatableToolbarProps {
@@ -48,7 +49,7 @@ export const AdminDatatableToolbar: React.FC<AdminDatatableToolbarProps> = ({
   onExportCsv,
 }) => {
   return (
-    <div className="p-4 border-b border-doff-border space-y-3 bg-white">
+    <div className="p-4 border-b border-doff-border space-y-3 bg-white rounded-t-lg">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="text-sm font-bold tracking-wide text-doff-navy">
@@ -72,7 +73,7 @@ export const AdminDatatableToolbar: React.FC<AdminDatatableToolbarProps> = ({
             icon={<Download className="w-3.5 h-3.5" />}
             onClick={onExportCsv}
           >
-            Ekspor CSV
+            Ekspor Excel
           </AdminButton>
           <AdminButton variant="primary" onClick={onAddProduct}>
             + Tambah Produk
@@ -82,13 +83,13 @@ export const AdminDatatableToolbar: React.FC<AdminDatatableToolbarProps> = ({
 
       {/* Search & Filter Dropdowns */}
       <div className="pt-1 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-        <div className="relative flex-1 min-w-[200px] max-w-sm">
+        <div className="relative flex-1 min-w-[200px] max-w-md">
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Cari SKU, nama model, kategori..."
-            className="w-full bg-white border border-doff-border rounded px-3 py-1.5 pl-8 text-xs text-doff-navy placeholder-doff-muted focus:outline-none focus:border-doff-navy focus:ring-1 focus:ring-doff-navy shadow-sm"
+            className="w-full bg-white border border-doff-border rounded-sm px-3 py-1.5 pl-8 text-xs text-doff-navy placeholder-doff-muted focus:outline-none focus:border-doff-navy focus:ring-1 focus:ring-doff-navy shadow-sm"
           />
           <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-doff-muted" />
         </div>
@@ -98,7 +99,7 @@ export const AdminDatatableToolbar: React.FC<AdminDatatableToolbarProps> = ({
             value={currentBrand}
             onChange={(e) => onSelectBrand(e.target.value as BrandCategory | 'all')}
             aria-label="Filter Brand"
-            className="bg-white border border-doff-border rounded px-2.5 py-1.5 text-xs text-doff-navy focus:outline-none focus:border-doff-navy cursor-pointer shadow-sm"
+            className="bg-white border border-doff-border rounded-sm px-2.5 py-1.5 text-xs text-doff-navy focus:outline-none focus:border-doff-navy cursor-pointer shadow-sm"
           >
             <option value="all">Semua Brand ({products.length})</option>
             {BRAND_KEYS.map((tab) => {
@@ -111,25 +112,17 @@ export const AdminDatatableToolbar: React.FC<AdminDatatableToolbarProps> = ({
             })}
           </select>
 
-          <select
-            value={selectedCategory}
-            onChange={(e) => onCategoryChange(e.target.value)}
-            aria-label="Filter Kategori"
-            className="bg-white border border-doff-border rounded px-2.5 py-1.5 text-xs text-doff-navy focus:outline-none focus:border-doff-navy cursor-pointer shadow-sm"
-          >
-            <option value="all">Semua Kategori</option>
-            {categories.map((cat) => (
-              <option key={cat.id} value={cat.name}>
-                {cat.name}
-              </option>
-            ))}
-          </select>
+          <AdminCategorySearchFilter
+            categories={categories}
+            selectedCategory={selectedCategory}
+            onCategoryChange={onCategoryChange}
+          />
 
           <select
             value={selectedStatus}
             onChange={(e) => onStatusChange(e.target.value)}
             aria-label="Filter Status"
-            className="bg-white border border-doff-border rounded px-2.5 py-1.5 text-xs text-doff-navy focus:outline-none focus:border-doff-navy cursor-pointer shadow-sm"
+            className="bg-white border border-doff-border rounded-sm px-2.5 py-1.5 text-xs text-doff-navy focus:outline-none focus:border-doff-navy cursor-pointer shadow-sm"
           >
             <option value="all">Semua Status</option>
             <option value="Produksi Aktif">Produksi Aktif</option>

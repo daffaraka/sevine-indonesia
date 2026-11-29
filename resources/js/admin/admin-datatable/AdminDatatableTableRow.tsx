@@ -29,34 +29,46 @@ export const AdminDatatableTableRow: React.FC<AdminDatatableTableRowProps> = ({
   onDelete,
 }) => {
   return (
-    <tr className={`hover:bg-doff-subtle/40 transition-colors ${isSelected ? 'bg-blue-50/60' : ''}`}>
+    <tr
+      className={`transition-colors ${
+        isSelected
+          ? 'bg-blue-100/70 hover:bg-blue-200/60'
+          : 'odd:bg-white even:bg-doff-subtle/60 hover:bg-blue-100/60'
+      }`}
+    >
       <td className="p-3 text-center">
         <input
           type="checkbox"
           checked={isSelected}
           onChange={(e) => onToggleSelect(item.id, e.target.checked)}
-          className="rounded border-doff-border text-doff-navy focus:ring-0 focus:ring-offset-0 cursor-pointer"
+          className="rounded-sm border-doff-border text-doff-navy focus:ring-0 focus:ring-offset-0 cursor-pointer"
           aria-label={`Pilih ${item.name}`}
         />
       </td>
-      <td className="p-3 font-mono font-medium text-doff-navy whitespace-nowrap">{item.sku}</td>
+      <td className="p-3 whitespace-nowrap">
+        <div className="flex flex-col items-start gap-1">
+          <span className="font-mono font-medium text-doff-navy">{item.sku}</span>
+          <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-sans font-semibold bg-indigo-100 text-indigo-800 border border-indigo-300">
+            {item.category}
+          </span>
+        </div>
+      </td>
       <td className="p-3">
         <div className="min-w-0 space-y-0.5">
           <p className="font-sans font-medium text-doff-navy truncate max-w-[240px]">
             {item.name}
           </p>
-          <span className="inline-block px-1.5 py-0.2 rounded text-[10px] font-mono uppercase bg-doff-subtle border border-doff-border text-doff-muted">
+          <span className="inline-block px-1.5 py-0.2 rounded-sm text-[10px] font-mono uppercase bg-doff-subtle border border-doff-border text-doff-muted">
             {item.brand}
           </span>
         </div>
       </td>
-      <td className="p-3 text-doff-slate font-sans whitespace-nowrap">{item.category}</td>
       <td className="p-3">
         <div className="flex items-center gap-1.5">
           {item.swatches.map((swatch, idx) => (
             <span
               key={`${swatch.hex}-${idx}`}
-              className="w-3.5 h-3.5 rounded-full border border-doff-border shadow-2xs"
+              className="w-3.5 h-3.5 rounded-full border border-slate-400/60 ring-1 ring-inset ring-black/5 shadow-2xs"
               style={{ backgroundColor: swatch.hex }}
               title={`${swatch.name} (${swatch.hex})`}
             />
@@ -77,10 +89,11 @@ export const AdminDatatableTableRow: React.FC<AdminDatatableTableRowProps> = ({
             isPublished={item.status === 'Produksi Aktif'}
             publishedLabel="Tampil di Katalog"
             hiddenLabel="Internal"
+            publishedTone="sky"
           />
         </div>
       </td>
-      <td className="p-3 text-right whitespace-nowrap">
+      <td className="p-3 text-left whitespace-nowrap">
         <div className="inline-flex items-center gap-1.5">
           <TableViewActionButton
             href="/catalog"

@@ -35,7 +35,7 @@ export const AdminProductFormFields: React.FC<AdminProductFormFieldsProps> = ({
           value={values.sku}
           onChange={(e) => onChange('sku', e.target.value)}
           placeholder="Mis. SVN-BAG-120"
-          className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy font-mono"
+          className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy font-mono"
         />
       </div>
       <div>
@@ -43,7 +43,7 @@ export const AdminProductFormFields: React.FC<AdminProductFormFieldsProps> = ({
         <select
           value={values.brand}
           onChange={(e) => onChange('brand', e.target.value as BrandCategory)}
-          className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy bg-white"
+          className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy bg-white"
         >
           <option value="SEVINE">SEVINE</option>
           <option value="klou">klou</option>
@@ -61,7 +61,7 @@ export const AdminProductFormFields: React.FC<AdminProductFormFieldsProps> = ({
         value={values.name}
         onChange={(e) => onChange('name', e.target.value)}
         placeholder="Mis. Commuter Waterproof Daypack 24L"
-        className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy"
+        className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy"
       />
     </div>
 
@@ -71,7 +71,7 @@ export const AdminProductFormFields: React.FC<AdminProductFormFieldsProps> = ({
         <select
           value={values.category}
           onChange={(e) => onChange('category', e.target.value)}
-          className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy bg-white"
+          className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy bg-white"
         >
           {categories.map((c) => (
             <option key={c.id} value={c.name}>
@@ -87,7 +87,7 @@ export const AdminProductFormFields: React.FC<AdminProductFormFieldsProps> = ({
           value={values.capacity}
           onChange={(e) => onChange('capacity', e.target.value)}
           placeholder="1.500 pcs/bln"
-          className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy"
+          className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy"
         />
       </div>
       <div>
@@ -95,7 +95,7 @@ export const AdminProductFormFields: React.FC<AdminProductFormFieldsProps> = ({
         <select
           value={values.status}
           onChange={(e) => onChange('status', e.target.value as ProductStatus)}
-          className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy bg-white"
+          className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy bg-white"
         >
           <option value="Produksi Aktif">Produksi Aktif</option>
           <option value="Review QC">Review QC</option>
@@ -111,7 +111,7 @@ export const AdminProductFormFields: React.FC<AdminProductFormFieldsProps> = ({
         value={values.description}
         onChange={(e) => onChange('description', e.target.value)}
         placeholder="Ringkasan spesifikasi bahan, dimensi, atau fitur utama..."
-        className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy"
+        className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy"
       />
     </div>
   </>

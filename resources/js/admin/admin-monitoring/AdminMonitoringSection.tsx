@@ -116,7 +116,7 @@ export const AdminMonitoringSection: React.FC<AdminMonitoringSectionProps> = ({
 
   return (
     <div className="space-y-5">
-      <div className="bg-white rounded-xl border border-doff-border shadow-doff-sm p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="bg-white rounded-lg border border-doff-border shadow-doff-sm p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="space-y-1">
           <h2 className="text-base font-bold text-doff-navy flex items-center gap-2">
             <Activity className="w-4 h-4 text-blue-600" />
@@ -131,7 +131,7 @@ export const AdminMonitoringSection: React.FC<AdminMonitoringSectionProps> = ({
           <button
             type="button"
             onClick={() => setIsLivePolling((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold border cursor-pointer transition-colors ${
               isLivePolling
                 ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
                 : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
@@ -144,7 +144,7 @@ export const AdminMonitoringSection: React.FC<AdminMonitoringSectionProps> = ({
           <button
             type="button"
             onClick={handleSimulatePublicVisit}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-doff-navy hover:bg-doff-navydark text-white text-xs font-semibold shadow-xs cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-doff-navy hover:bg-doff-navydark text-white text-xs font-semibold shadow-xs cursor-pointer transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Buka Halaman Katalog</span>

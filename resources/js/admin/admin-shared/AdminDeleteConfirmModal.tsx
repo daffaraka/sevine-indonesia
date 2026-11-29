@@ -22,9 +22,9 @@ export const AdminDeleteConfirmModal: React.FC<AdminDeleteConfirmModalProps> = (
   onCancel,
   onConfirm,
 }) => (
-  <AdminModal isOpen={isOpen} title={title} maxWidthClass="max-w-md" onClose={onCancel}>
+  <AdminModal isOpen={isOpen} title={title} maxWidthClass="max-w-lg" onClose={onCancel}>
     <div className="space-y-4 text-xs">
-      <div className="p-3.5 rounded-lg bg-red-50 border border-red-200 flex items-start gap-3">
+      <div className="p-3.5 rounded-md bg-red-50 border border-red-200 flex items-start gap-3">
         <AlertTriangle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
         <div className="space-y-1 text-red-900">
           <p className="font-semibold">
@@ -44,7 +44,7 @@ export const AdminDeleteConfirmModal: React.FC<AdminDeleteConfirmModalProps> = (
         <button
           type="button"
           onClick={onConfirm}
-          className="px-3 py-1.5 rounded-md bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+          className="px-3 py-1.5 rounded bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
         >
           {confirmLabel}
         </button>

@@ -105,7 +105,7 @@ export const AdminVisitorLineChart: React.FC<AdminVisitorLineChartProps> = ({
     <div className="space-y-2.5">
       {/* Ringkasan Titik Aktif (Hover / Hari Ini) */}
       {activePoint && (
-        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200/80 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-md bg-slate-50 border border-slate-200/80 text-xs">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0" />
             <span className="font-semibold text-doff-navy">{activePoint.item.label}:</span>

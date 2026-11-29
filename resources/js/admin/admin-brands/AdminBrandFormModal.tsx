@@ -45,7 +45,7 @@ export const AdminBrandFormModal: React.FC<AdminBrandFormModalProps> = ({
       isOpen={Boolean(brand)}
       title={`Edit Profil Brand: ${brand?.name || ''}`}
       subtitle="Perbarui tagline, segmen target pasar, dan tautan etalase resmi brand."
-      maxWidthClass="max-w-lg"
+      maxWidthClass="max-w-xl"
       onClose={onClose}
     >
       <form onSubmit={handleSubmit} className="space-y-4 text-xs">
@@ -55,7 +55,7 @@ export const AdminBrandFormModal: React.FC<AdminBrandFormModalProps> = ({
             type="text"
             value={tagline}
             onChange={(e) => setTagline(e.target.value)}
-            className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy"
+            className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy"
           />
         </div>
         <div>
@@ -64,7 +64,7 @@ export const AdminBrandFormModal: React.FC<AdminBrandFormModalProps> = ({
             rows={3}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy"
+            className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy"
           />
         </div>
         <div>
@@ -73,7 +73,7 @@ export const AdminBrandFormModal: React.FC<AdminBrandFormModalProps> = ({
             type="text"
             value={targetMarket}
             onChange={(e) => setTargetMarket(e.target.value)}
-            className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy"
+            className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy"
           />
         </div>
         <div>
@@ -83,7 +83,7 @@ export const AdminBrandFormModal: React.FC<AdminBrandFormModalProps> = ({
             value={shopeeUrl}
             onChange={(e) => setShopeeUrl(e.target.value)}
             placeholder="https://shopee.co.id/..."
-            className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy font-mono"
+            className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy font-mono"
           />
         </div>
 

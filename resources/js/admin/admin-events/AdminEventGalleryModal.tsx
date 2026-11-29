@@ -16,7 +16,7 @@ export const AdminEventGalleryModal: React.FC<AdminEventGalleryModalProps> = ({
       isOpen={Boolean(event)}
       title={event?.title || 'Galeri Event'}
       subtitle={event ? `${event.location} · ${event.year}` : ''}
-      maxWidthClass="max-w-2xl"
+      maxWidthClass="max-w-3xl"
       onClose={onClose}
     >
       {event && (
@@ -26,7 +26,7 @@ export const AdminEventGalleryModal: React.FC<AdminEventGalleryModalProps> = ({
             {event.images.map((img, idx) => (
               <div
                 key={`${img}-${idx}`}
-                className="rounded-lg overflow-hidden border border-doff-border bg-slate-100 aspect-video"
+                className="rounded-md overflow-hidden border border-doff-border bg-slate-100 aspect-video"
               >
                 <img
                   src={img}

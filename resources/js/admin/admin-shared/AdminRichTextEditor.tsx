@@ -64,7 +64,7 @@ export const AdminRichTextEditor: React.FC<AdminRichTextEditorProps> = ({
   return (
     <div className="space-y-1">
       <label className="block font-semibold text-doff-navy text-xs">{label}</label>
-      <div className="border border-doff-border rounded-md overflow-hidden bg-white focus-within:border-doff-navy focus-within:ring-1 focus-within:ring-doff-navy/20 transition-colors">
+      <div className="border border-doff-border rounded overflow-hidden bg-white focus-within:border-doff-navy focus-within:ring-1 focus-within:ring-doff-navy/20 transition-colors">
         <AdminRichTextToolbar editor={editor} />
         <div className="relative [&_.ProseMirror_ul]:list-disc [&_.ProseMirror_ul]:pl-5 [&_.ProseMirror_ul]:my-1 [&_.ProseMirror_ol]:list-decimal [&_.ProseMirror_ol]:pl-5 [&_.ProseMirror_ol]:my-1 [&_.ProseMirror_p]:my-1 [&_.ProseMirror_li_p]:my-0">
           {showPlaceholder && (

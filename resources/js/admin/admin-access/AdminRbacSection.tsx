@@ -31,7 +31,7 @@ export const AdminRbacSection: React.FC<AdminRbacSectionProps> = ({
 
   return (
     <div className="space-y-5">
-      <div className="bg-white rounded-xl border border-slate-200/90 shadow-doff-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white rounded-lg border border-slate-200/90 shadow-doff-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 className="font-bold text-doff-navy text-base flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-doff-terracotta" />
@@ -48,7 +48,7 @@ export const AdminRbacSection: React.FC<AdminRbacSectionProps> = ({
             setEditingRole(null);
             setIsModalOpen(true);
           }}
-          className="px-3 py-1.5 bg-doff-navy text-white text-xs font-bold rounded-lg hover:bg-doff-navydark flex items-center gap-1.5 shadow-xs self-start sm:self-auto cursor-pointer"
+          className="px-3 py-1.5 bg-doff-navy text-white text-xs font-bold rounded-md hover:bg-doff-navydark flex items-center gap-1.5 shadow-xs self-start sm:self-auto cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Tambah Role</span>
@@ -61,7 +61,7 @@ export const AdminRbacSection: React.FC<AdminRbacSectionProps> = ({
           return (
             <div
               key={role.id}
-              className={`bg-white rounded-xl border p-5 shadow-doff-sm flex flex-col justify-between space-y-4 ${
+              className={`bg-white rounded-lg border p-5 shadow-doff-sm flex flex-col justify-between space-y-4 ${
                 isCurrent ? 'border-blue-500 ring-1 ring-blue-500/20' : 'border-slate-200/90'
               }`}
             >
@@ -92,7 +92,7 @@ export const AdminRbacSection: React.FC<AdminRbacSectionProps> = ({
                   {role.permissions.map((perm) => (
                     <span
                       key={perm}
-                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 text-doff-navy border border-slate-200"
+                      className="text-[10px] font-mono px-2 py-0.5 rounded-sm bg-slate-100 text-doff-navy border border-slate-200"
                     >
                       {labelByKey[perm] || perm}
                     </span>
@@ -104,7 +104,7 @@ export const AdminRbacSection: React.FC<AdminRbacSectionProps> = ({
                 type="button"
                 onClick={() => onSwitchRole(role.id)}
                 disabled={isCurrent}
-                className={`w-full py-1.5 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                className={`w-full py-1.5 px-3 rounded-md text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                   isCurrent
                     ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-default'
                     : 'bg-slate-50 hover:bg-doff-navy hover:text-white text-doff-navy border border-slate-200'

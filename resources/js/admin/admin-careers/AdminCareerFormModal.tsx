@@ -111,7 +111,7 @@ export const AdminCareerFormModal: React.FC<AdminCareerFormModalProps> = ({
       isOpen={isOpen}
       title={editingCareer ? 'Edit Lowongan Kerja' : 'Tambah Lowongan Kerja Baru'}
       subtitle="Pelamar pada halaman karir publik akan diarahkan langsung ke tautan Google Form."
-      maxWidthClass="max-w-2xl"
+      maxWidthClass="max-w-3xl"
       hasUnsavedChanges={draft.isDirty}
       onClose={onClose}
     >
@@ -130,7 +130,7 @@ export const AdminCareerFormModal: React.FC<AdminCareerFormModalProps> = ({
         />
 
         {error && (
-          <div className="p-2.5 rounded bg-red-50 border border-red-200 text-red-700 font-medium">
+          <div className="p-2.5 rounded-sm bg-red-50 border border-red-200 text-red-700 font-medium">
             {error}
           </div>
         )}
@@ -156,7 +156,7 @@ export const AdminCareerFormModal: React.FC<AdminCareerFormModalProps> = ({
             type="checkbox"
             checked={formState.isActive}
             onChange={(e) => handleBasicChange('isActive', e.target.checked)}
-            className="rounded border-doff-border text-doff-navy"
+            className="rounded-sm border-doff-border text-doff-navy"
           />
           <span className="font-medium text-doff-navy">Publikasikan lowongan (Aktif)</span>
         </label>

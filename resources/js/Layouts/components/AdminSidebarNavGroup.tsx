@@ -73,7 +73,7 @@ export const AdminSidebarNavGroup: React.FC<AdminSidebarNavGroupProps> = ({
                 aria-current={isActive ? 'page' : undefined}
                 className={`w-full flex items-center ${
                   isCollapsed ? 'justify-center px-2' : 'justify-between px-2.5'
-                } py-2 rounded-lg text-left transition-colors cursor-pointer ${
+                } py-2 rounded-md text-left transition-colors cursor-pointer ${
                   isActive
                     ? 'bg-blue-600 text-white font-semibold shadow-sm'
                     : 'text-slate-300 hover:text-white hover:bg-white/10'
@@ -87,7 +87,7 @@ export const AdminSidebarNavGroup: React.FC<AdminSidebarNavGroupProps> = ({
                 </div>
                 {!isCollapsed && count && (
                   <span
-                    className={`font-mono text-[10px] px-1.5 py-0.2 rounded-md border shadow-2xs ${
+                    className={`font-mono text-[10px] px-1.5 py-0.2 rounded border shadow-2xs ${
                       isActive
                         ? 'bg-white/20 border-white/40 text-white font-bold'
                         : 'bg-[#132238] border-slate-700 text-slate-300'

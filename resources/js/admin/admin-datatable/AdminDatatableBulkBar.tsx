@@ -22,7 +22,7 @@ export const AdminDatatableBulkBar: React.FC<AdminDatatableBulkBarProps> = ({
   return (
     <div className="bg-blue-50/90 border-b border-blue-200 px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-doff-navy shadow-sm">
       <div className="flex items-center gap-2">
-        <span className="font-bold text-blue-900 bg-white border border-blue-200 px-2 py-0.5 rounded shadow-sm">
+        <span className="font-bold text-blue-900 bg-white border border-blue-200 px-2 py-0.5 rounded-sm shadow-sm">
           {selectedCount}
         </span>
         <span className="font-medium">produk dipilih</span>
@@ -34,7 +34,7 @@ export const AdminDatatableBulkBar: React.FC<AdminDatatableBulkBarProps> = ({
             value={targetStatus}
             onChange={(e) => setTargetStatus(e.target.value as ProductStatus)}
             aria-label="Pilih status baru"
-            className="bg-white border border-blue-200 rounded px-2 py-1 text-xs text-doff-navy focus:outline-none cursor-pointer"
+            className="bg-white border border-blue-200 rounded-sm px-2 py-1 text-xs text-doff-navy focus:outline-none cursor-pointer"
           >
             <option value="Produksi Aktif">Produksi Aktif</option>
             <option value="Review QC">Review QC</option>

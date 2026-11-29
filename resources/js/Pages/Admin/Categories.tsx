@@ -11,7 +11,7 @@ interface CategoriesPageProps {
 }
 
 function CategoriesPage({ categories, products }: CategoriesPageProps) {
-  const { showAlert } = useAdminShell();
+  const { headerSearch, showAlert } = useAdminShell();
   const handleError = (message: string) => showAlert(message, 'warning');
 
   const handleSaveCategory = (payload: Omit<AdminCategoryItem, 'id'>, editId?: string) => {
@@ -32,6 +32,7 @@ function CategoriesPage({ categories, products }: CategoriesPageProps) {
       <AdminCategoriesSection
         categories={categories}
         products={products}
+        externalSearch={headerSearch}
         onSaveCategory={handleSaveCategory}
         onDeleteCategory={handleDeleteCategory}
       />

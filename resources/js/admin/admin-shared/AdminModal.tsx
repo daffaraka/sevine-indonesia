@@ -16,7 +16,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
   isOpen,
   title,
   subtitle,
-  maxWidthClass = 'max-w-xl',
+  maxWidthClass = 'max-w-2xl',
   hasUnsavedChanges = false,
   onDiscardAndClose,
   onClose,
@@ -65,7 +65,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
       onClick={requestClose}
     >
       <div
-        className={`w-full ${maxWidthClass} bg-white border border-doff-border rounded-xl shadow-lg overflow-hidden flex flex-col max-h-[90vh]`}
+        className={`w-full ${maxWidthClass} bg-white border border-doff-border rounded-lg shadow-lg overflow-hidden flex flex-col max-h-[90vh]`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-5 py-3.5 border-b border-doff-border flex items-start justify-between gap-3 bg-doff-subtle/40 shrink-0">
@@ -75,7 +75,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                 {title}
               </h3>
               {hasUnsavedChanges && (
-                <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-mono font-semibold shrink-0">
+                <span className="px-1.5 py-0.5 rounded-sm bg-amber-100 text-amber-800 text-[10px] font-mono font-semibold shrink-0">
                   Belum Disimpan
                 </span>
               )}
@@ -85,7 +85,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
           <button
             type="button"
             onClick={requestClose}
-            className="p-1.5 rounded-lg text-doff-muted hover:text-doff-navy hover:bg-doff-subtle transition-colors cursor-pointer shrink-0"
+            className="p-1.5 rounded-md text-doff-muted hover:text-doff-navy hover:bg-doff-subtle transition-colors cursor-pointer shrink-0"
             aria-label="Tutup Modal"
           >
             <X className="w-4 h-4" />
@@ -102,14 +102,14 @@ export const AdminModal: React.FC<AdminModalProps> = ({
               <button
                 type="button"
                 onClick={() => setShowCloseGuard(false)}
-                className="px-2.5 py-1 rounded border border-amber-300 bg-white text-amber-900 font-semibold hover:bg-amber-100 cursor-pointer"
+                className="px-2.5 py-1 rounded-sm border border-amber-300 bg-white text-amber-900 font-semibold hover:bg-amber-100 cursor-pointer"
               >
                 Lanjut Edit
               </button>
               <button
                 type="button"
                 onClick={handleConfirmDiscard}
-                className="px-2.5 py-1 rounded bg-red-600 text-white font-semibold hover:bg-red-700 cursor-pointer"
+                className="px-2.5 py-1 rounded-sm bg-red-600 text-white font-semibold hover:bg-red-700 cursor-pointer"
               >
                 Tutup Form
               </button>

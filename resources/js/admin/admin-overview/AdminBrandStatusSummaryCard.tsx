@@ -20,7 +20,7 @@ export const AdminBrandStatusSummaryCard: React.FC<AdminBrandStatusSummaryCardPr
   onNavigateMenu,
 }) => {
   return (
-    <div className="bg-white rounded-xl border border-doff-border shadow-doff-sm p-5 space-y-4">
+    <div className="bg-white rounded-lg border border-doff-border shadow-doff-sm p-5 space-y-4">
       <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
         <div>
           <h3 className="font-bold text-doff-navy text-sm">Kesiapan Katalog per Brand</h3>
@@ -51,7 +51,7 @@ export const AdminBrandStatusSummaryCard: React.FC<AdminBrandStatusSummaryCardPr
             <div key={brand.id} className="space-y-1.5">
               <div className="flex items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${brand.badgeColor}`}>
+                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${brand.badgeColor}`}>
                     {brand.key}
                   </span>
                   <span className="font-mono text-[11px] text-doff-muted">{total} SKU</span>

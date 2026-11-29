@@ -50,10 +50,10 @@ export const AdminProductSwatchEditor: React.FC<AdminProductSwatchEditorProps> =
           {swatches.map((sw, idx) => (
             <span
               key={`${sw.hex}-${idx}`}
-              className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-doff-subtle border border-doff-border text-[11px] font-mono text-doff-navy"
+              className="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-doff-subtle border border-doff-border text-[11px] font-mono text-doff-navy"
             >
               <span
-                className="w-3 h-3 rounded-full border border-slate-300"
+                className="w-3 h-3 rounded-full border border-slate-400/60 ring-1 ring-inset ring-black/5"
                 style={{ backgroundColor: sw.hex }}
               />
               <span>{sw.name}</span>
@@ -73,7 +73,7 @@ export const AdminProductSwatchEditor: React.FC<AdminProductSwatchEditorProps> =
             type="color"
             value={swatchHex}
             onChange={(e) => setSwatchHex(e.target.value)}
-            className="w-8 h-8 rounded border border-doff-border cursor-pointer p-0.5 bg-white"
+            className="w-8 h-8 rounded-sm border border-doff-border cursor-pointer p-0.5 bg-white"
             aria-label="Pilih kode warna"
           />
           <input
@@ -81,12 +81,12 @@ export const AdminProductSwatchEditor: React.FC<AdminProductSwatchEditorProps> =
             value={swatchName}
             onChange={(e) => setSwatchName(e.target.value)}
             placeholder="Nama warna (mis. Navy Doff)"
-            className="flex-1 px-2.5 py-1.5 text-xs border border-doff-border rounded focus:outline-none focus:border-doff-navy"
+            className="flex-1 px-2.5 py-1.5 text-xs border border-doff-border rounded-sm focus:outline-none focus:border-doff-navy"
           />
           <button
             type="button"
             onClick={handleAddSwatch}
-            className="px-2.5 py-1.5 bg-doff-subtle hover:bg-slate-200 text-doff-navy rounded border border-doff-border text-xs font-semibold flex items-center gap-1 cursor-pointer"
+            className="px-2.5 py-1.5 bg-doff-subtle hover:bg-slate-200 text-doff-navy rounded-sm border border-doff-border text-xs font-semibold flex items-center gap-1 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             Tambah
@@ -104,13 +104,13 @@ export const AdminProductSwatchEditor: React.FC<AdminProductSwatchEditorProps> =
             {images.map((img, idx) => (
               <div
                 key={`${img}-${idx}`}
-                className="relative w-14 h-14 rounded-lg border border-doff-border bg-doff-subtle overflow-hidden group"
+                className="relative w-14 h-14 rounded-md border border-doff-border bg-doff-subtle overflow-hidden group"
               >
                 <img src={img} alt={`Foto ${idx + 1}`} className="w-full h-full object-cover" />
                 <button
                   type="button"
                   onClick={() => onChangeImages(images.filter((_, i) => i !== idx))}
-                  className="absolute top-0.5 right-0.5 p-0.5 bg-white/90 text-red-600 rounded shadow cursor-pointer"
+                  className="absolute top-0.5 right-0.5 p-0.5 bg-white/90 text-red-600 rounded-sm shadow cursor-pointer"
                   aria-label="Hapus foto"
                 >
                   <Trash2 className="w-3 h-3" />
@@ -125,16 +125,16 @@ export const AdminProductSwatchEditor: React.FC<AdminProductSwatchEditorProps> =
             value={imageUrlInput}
             onChange={(e) => setImageUrlInput(e.target.value)}
             placeholder="Tempel URL foto produk..."
-            className="flex-1 min-w-[180px] px-2.5 py-1.5 text-xs border border-doff-border rounded focus:outline-none focus:border-doff-navy"
+            className="flex-1 min-w-[180px] px-2.5 py-1.5 text-xs border border-doff-border rounded-sm focus:outline-none focus:border-doff-navy"
           />
           <button
             type="button"
             onClick={handleAddImageUrl}
-            className="px-2.5 py-1.5 bg-doff-subtle hover:bg-slate-200 text-doff-navy rounded border border-doff-border text-xs font-semibold cursor-pointer"
+            className="px-2.5 py-1.5 bg-doff-subtle hover:bg-slate-200 text-doff-navy rounded-sm border border-doff-border text-xs font-semibold cursor-pointer"
           >
             + URL
           </button>
-          <label className="px-2.5 py-1.5 bg-white hover:bg-doff-subtle text-doff-navy rounded border border-doff-border text-xs font-semibold cursor-pointer">
+          <label className="px-2.5 py-1.5 bg-white hover:bg-doff-subtle text-doff-navy rounded-sm border border-doff-border text-xs font-semibold cursor-pointer">
             Upload File
             <input
               type="file"

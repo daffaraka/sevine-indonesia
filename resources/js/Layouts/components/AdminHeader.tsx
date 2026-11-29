@@ -64,7 +64,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
             href={ADMIN_ROUTE_BY_MENU.monitoring}
             prefetch
             title="Buka Laporan Kunjungan & Kondisi Website"
-            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-950/60 hover:bg-emerald-900/70 border border-emerald-700/60 text-[11px] font-mono text-emerald-200 transition-colors cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-950/60 hover:bg-emerald-900/70 border border-emerald-700/60 text-[11px] font-mono text-emerald-200 transition-colors cursor-pointer"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <span>{liveOnlineVisitors} Online</span>
@@ -72,7 +72,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
         )}
 
         <div
-          className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#1B2E4B] border border-slate-700 text-[11px] font-mono text-slate-300"
+          className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-[#1B2E4B] border border-slate-700 text-[11px] font-mono text-slate-300"
           title={
             sessionChangeCount > 0
               ? `${sessionChangeCount} perubahan sesi lokal disimpan (${lastUpdatedAt})`
@@ -96,13 +96,13 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
           target="_blank"
           rel="noopener noreferrer"
           title={publicTarget.label}
-          className="inline-flex items-center gap-1.5 bg-[#1B2E4B] hover:bg-slate-700 border border-slate-700 px-2.5 py-1 rounded text-[11px] font-medium text-slate-200 hover:text-white transition-colors"
+          className="inline-flex items-center gap-1.5 bg-[#1B2E4B] hover:bg-slate-700 border border-slate-700 px-2.5 py-1 rounded-sm text-[11px] font-medium text-slate-200 hover:text-white transition-colors"
         >
           <span className="hidden sm:inline">{publicTarget.label}</span>
           <ExternalLink className="w-3.5 h-3.5 shrink-0" />
         </a>
 
-        <div className="relative hidden md:flex items-center bg-[#1B2E4B] border border-slate-700 rounded px-2.5 py-1 shadow-sm focus-within:border-slate-500">
+        <div className="relative hidden md:flex items-center bg-[#1B2E4B] border border-slate-700 rounded-sm px-2.5 py-1 shadow-sm focus-within:border-slate-500">
           <Search className="w-3.5 h-3.5 text-slate-400 shrink-0 mr-2" />
           <input
             type="text"
@@ -125,7 +125,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
         </div>
 
         {/* Role Switcher untuk simulasi RBAC */}
-        <label className="flex items-center gap-1.5 bg-[#1B2E4B] border border-slate-700 px-2.5 py-1 rounded text-[11px] font-mono text-slate-200 shadow-sm">
+        <label className="flex items-center gap-1.5 bg-[#1B2E4B] border border-slate-700 px-2.5 py-1 rounded-sm text-[11px] font-mono text-slate-200 shadow-sm">
           <Shield className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
           <select
             value={activeRoleId}

@@ -38,7 +38,7 @@ const ToolbarButton: React.FC<ToolbarButtonProps> = ({
     disabled={disabled}
     onMouseDown={(e) => e.preventDefault()}
     onClick={onClick}
-    className={`p-1.5 rounded transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+    className={`p-1.5 rounded-sm transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
       active
         ? 'bg-doff-navy text-white shadow-2xs'
         : 'text-slate-600 hover:text-doff-navy hover:bg-slate-200/70'
@@ -160,19 +160,19 @@ export const AdminRichTextToolbar: React.FC<AdminRichTextToolbarProps> = ({ edit
               }
             }}
             placeholder="https://..."
-            className="flex-1 px-2 py-1 text-[11px] bg-white border border-doff-border rounded focus:outline-none focus:border-doff-navy font-mono"
+            className="flex-1 px-2 py-1 text-[11px] bg-white border border-doff-border rounded-sm focus:outline-none focus:border-doff-navy font-mono"
           />
           <button
             type="button"
             onClick={handleApplyLink}
-            className="px-2.5 py-1 bg-doff-navy text-white text-[11px] font-semibold rounded cursor-pointer"
+            className="px-2.5 py-1 bg-doff-navy text-white text-[11px] font-semibold rounded-sm cursor-pointer"
           >
             Pasang
           </button>
           <button
             type="button"
             onClick={() => setShowLinkInput(false)}
-            className="px-2 py-1 bg-white border border-doff-border text-slate-600 text-[11px] rounded cursor-pointer"
+            className="px-2 py-1 bg-white border border-doff-border text-slate-600 text-[11px] rounded-sm cursor-pointer"
           >
             Batal
           </button>

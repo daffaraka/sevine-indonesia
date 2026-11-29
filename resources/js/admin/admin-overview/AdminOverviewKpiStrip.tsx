@@ -44,11 +44,11 @@ export const AdminOverviewKpiStrip: React.FC<AdminOverviewKpiStripProps> = ({
         type="button"
         disabled={!canOpen('products')}
         onClick={() => onNavigateMenu('products')}
-        className="text-left bg-white border border-doff-border rounded-xl p-4 shadow-doff-sm hover:border-doff-navy/40 transition-colors space-y-2 cursor-pointer disabled:cursor-default"
+        className="text-left bg-white border border-doff-border rounded-lg p-4 shadow-doff-sm hover:border-doff-navy/40 transition-colors space-y-2 cursor-pointer disabled:cursor-default"
       >
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-semibold text-doff-slate">SKU Tayang Publik</span>
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
             Tayang
           </span>
         </div>
@@ -66,12 +66,12 @@ export const AdminOverviewKpiStrip: React.FC<AdminOverviewKpiStripProps> = ({
         type="button"
         disabled={!canOpen('products')}
         onClick={() => onNavigateMenu('products')}
-        className="text-left bg-white border border-doff-border rounded-xl p-4 shadow-doff-sm hover:border-doff-navy/40 transition-colors space-y-2 cursor-pointer disabled:cursor-default"
+        className="text-left bg-white border border-doff-border rounded-lg p-4 shadow-doff-sm hover:border-doff-navy/40 transition-colors space-y-2 cursor-pointer disabled:cursor-default"
       >
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-semibold text-doff-slate">Belum Tayang (Internal)</span>
           <span
-            className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold border ${
+            className={`px-2 py-0.5 rounded text-[10px] font-mono font-semibold border ${
               pendingProducts > 0
                 ? 'bg-amber-50 text-amber-800 border-amber-200'
                 : 'bg-emerald-50 text-emerald-700 border-emerald-200'
@@ -94,11 +94,11 @@ export const AdminOverviewKpiStrip: React.FC<AdminOverviewKpiStripProps> = ({
         type="button"
         disabled={!canOpen('careers')}
         onClick={() => onNavigateMenu('careers')}
-        className="text-left bg-white border border-doff-border rounded-xl p-4 shadow-doff-sm hover:border-doff-navy/40 transition-colors space-y-2 cursor-pointer disabled:cursor-default"
+        className="text-left bg-white border border-doff-border rounded-lg p-4 shadow-doff-sm hover:border-doff-navy/40 transition-colors space-y-2 cursor-pointer disabled:cursor-default"
       >
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-semibold text-doff-slate">Lowongan Dibuka</span>
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-slate-100 text-doff-navy border border-slate-200">
+          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-slate-100 text-doff-navy border border-slate-200">
             {careers.length} Total
           </span>
         </div>
@@ -112,7 +112,7 @@ export const AdminOverviewKpiStrip: React.FC<AdminOverviewKpiStripProps> = ({
       </button>
 
       {/* 4. Mitra & Event (Dipisah Jelas, Tidak Dijumlahkan) */}
-      <div className="bg-white border border-doff-border rounded-xl p-4 shadow-doff-sm flex flex-col justify-between space-y-2">
+      <div className="bg-white border border-doff-border rounded-lg p-4 shadow-doff-sm flex flex-col justify-between space-y-2">
         <span className="text-xs font-semibold text-doff-slate">Publikasi Mitra &amp; Event</span>
         <div className="grid grid-cols-2 divide-x divide-doff-border pt-0.5">
           <button

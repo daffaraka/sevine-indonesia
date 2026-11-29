@@ -34,7 +34,7 @@ export const AdminCareerBasicFields: React.FC<AdminCareerBasicFieldsProps> = ({
           value={values.title}
           onChange={(e) => onChange('title', e.target.value)}
           placeholder="Mis. Staff Quality Control"
-          className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy"
+          className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy"
         />
       </div>
       <div>
@@ -44,7 +44,7 @@ export const AdminCareerBasicFields: React.FC<AdminCareerBasicFieldsProps> = ({
           value={values.division}
           onChange={(e) => onChange('division', e.target.value)}
           placeholder="Mis. Kreatif & Branding"
-          className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy"
+          className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy"
         />
       </div>
     </div>
@@ -55,7 +55,7 @@ export const AdminCareerBasicFields: React.FC<AdminCareerBasicFieldsProps> = ({
         <select
           value={values.location}
           onChange={(e) => onChange('location', e.target.value as CareerLocation)}
-          className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy bg-white"
+          className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy bg-white"
         >
           <option value="Ngawi">Ngawi (Pabrik Pusat)</option>
           <option value="Malang">Malang (Kantor Digital & Kreatif)</option>
@@ -67,7 +67,7 @@ export const AdminCareerBasicFields: React.FC<AdminCareerBasicFieldsProps> = ({
         <select
           value={values.employmentType}
           onChange={(e) => onChange('employmentType', e.target.value as CareerEmploymentType)}
-          className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy bg-white"
+          className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy bg-white"
         >
           <option value="Full-time">Full-time</option>
           <option value="Part-time">Part-time</option>
@@ -83,7 +83,7 @@ export const AdminCareerBasicFields: React.FC<AdminCareerBasicFieldsProps> = ({
         value={values.googleFormUrl}
         onChange={(e) => onChange('googleFormUrl', e.target.value)}
         placeholder="https://forms.gle/..."
-        className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy font-mono"
+        className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy font-mono"
       />
     </div>
   </>

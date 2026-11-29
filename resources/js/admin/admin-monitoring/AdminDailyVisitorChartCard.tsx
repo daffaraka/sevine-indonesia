@@ -30,7 +30,7 @@ export const AdminDailyVisitorChartCard: React.FC<AdminDailyVisitorChartCardProp
     firstVal > 0 ? Math.round(((lastVal - firstVal) / firstVal) * 100) : 0;
 
   return (
-    <div className="bg-white rounded-xl border border-doff-border shadow-doff-sm p-5 space-y-5">
+    <div className="bg-white rounded-lg border border-doff-border shadow-doff-sm p-5 space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -39,7 +39,7 @@ export const AdminDailyVisitorChartCard: React.FC<AdminDailyVisitorChartCardProp
             </h3>
             {visibleSeries.length > 1 && (
               <span
-                className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border ${
+                className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${
                   periodGrowthPct >= 0
                     ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                     : 'bg-amber-50 text-amber-800 border-amber-200'
@@ -65,11 +65,11 @@ export const AdminDailyVisitorChartCard: React.FC<AdminDailyVisitorChartCardProp
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <div className="inline-flex rounded-lg border border-doff-border bg-slate-50 p-0.5">
+          <div className="inline-flex rounded-md border border-doff-border bg-slate-50 p-0.5">
             <button
               type="button"
               onClick={() => setMetricMode('uniqueVisitors')}
-              className={`px-2.5 py-1 rounded-md font-medium cursor-pointer transition-colors ${
+              className={`px-2.5 py-1 rounded font-medium cursor-pointer transition-colors ${
                 metricMode === 'uniqueVisitors'
                   ? 'bg-doff-navy text-white'
                   : 'text-slate-600 hover:text-doff-navy'
@@ -80,7 +80,7 @@ export const AdminDailyVisitorChartCard: React.FC<AdminDailyVisitorChartCardProp
             <button
               type="button"
               onClick={() => setMetricMode('pageViews')}
-              className={`px-2.5 py-1 rounded-md font-medium cursor-pointer transition-colors ${
+              className={`px-2.5 py-1 rounded font-medium cursor-pointer transition-colors ${
                 metricMode === 'pageViews'
                   ? 'bg-doff-navy text-white'
                   : 'text-slate-600 hover:text-doff-navy'
@@ -90,13 +90,13 @@ export const AdminDailyVisitorChartCard: React.FC<AdminDailyVisitorChartCardProp
             </button>
           </div>
 
-          <div className="inline-flex rounded-lg border border-doff-border bg-slate-50 p-0.5">
+          <div className="inline-flex rounded-md border border-doff-border bg-slate-50 p-0.5">
             {([7, 14] as const).map((days) => (
               <button
                 key={days}
                 type="button"
                 onClick={() => setRangeDays(days)}
-                className={`px-2.5 py-1 rounded-md cursor-pointer transition-colors ${
+                className={`px-2.5 py-1 rounded cursor-pointer transition-colors ${
                   rangeDays === days
                     ? 'bg-white text-doff-navy font-bold shadow-2xs'
                     : 'text-slate-500 hover:text-doff-navy'

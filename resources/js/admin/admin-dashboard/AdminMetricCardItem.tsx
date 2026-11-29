@@ -58,14 +58,14 @@ export const AdminMetricCardItem: React.FC<AdminMetricCardItemProps> = ({ stat }
 
   return (
     <div
-      className={`border rounded-lg p-4 space-y-2 shadow-sm transition-all hover:-translate-y-0.5 ${currentStyle.card}`}
+      className={`border rounded-md p-4 space-y-2 shadow-sm transition-all hover:-translate-y-0.5 ${currentStyle.card}`}
     >
       <div className="flex items-center justify-between">
         <span className={`text-[11px] font-mono uppercase tracking-wider font-semibold ${currentStyle.title}`}>
           {stat.title}
         </span>
         <span
-          className={`text-[10px] font-mono px-2 py-0.5 rounded border font-bold shadow-2xs ${currentStyle.badge}`}
+          className={`text-[10px] font-mono px-2 py-0.5 rounded-sm border font-bold shadow-2xs ${currentStyle.badge}`}
         >
           {stat.badgeText}
         </span>

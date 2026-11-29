@@ -81,12 +81,12 @@ export const AdminPartnerFormModal: React.FC<AdminPartnerFormModalProps> = ({
       isOpen={isOpen}
       title={editingPartner ? 'Edit Data Mitra Kolaborasi' : 'Tambah Mitra Kolaborasi'}
       subtitle="Data ini ditampilkan pada seksi mitra & klien B2B di website publik."
-      maxWidthClass="max-w-md"
+      maxWidthClass="max-w-lg"
       onClose={onClose}
     >
       <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
         {error && (
-          <div className="p-2.5 rounded bg-red-50 border border-red-200 text-red-700 font-medium">
+          <div className="p-2.5 rounded-sm bg-red-50 border border-red-200 text-red-700 font-medium">
             {error}
           </div>
         )}
@@ -98,7 +98,7 @@ export const AdminPartnerFormModal: React.FC<AdminPartnerFormModalProps> = ({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Mis. Wardah Cosmetics"
-            className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy"
+            className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy"
           />
         </div>
 
@@ -108,7 +108,7 @@ export const AdminPartnerFormModal: React.FC<AdminPartnerFormModalProps> = ({
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy bg-white"
+              className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy bg-white"
             >
               {SECTOR_OPTIONS.map((opt) => (
                 <option key={opt.key} value={opt.key}>
@@ -122,7 +122,7 @@ export const AdminPartnerFormModal: React.FC<AdminPartnerFormModalProps> = ({
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as 'Mitra Aktif' | 'Nonaktif')}
-              className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy bg-white"
+              className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy bg-white"
             >
               <option value="Mitra Aktif">Mitra Aktif</option>
               <option value="Nonaktif">Nonaktif</option>
@@ -136,7 +136,7 @@ export const AdminPartnerFormModal: React.FC<AdminPartnerFormModalProps> = ({
             type="text"
             value={role}
             onChange={(e) => setRole(e.target.value)}
-            className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy"
+            className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy"
           />
         </div>
 
@@ -146,16 +146,16 @@ export const AdminPartnerFormModal: React.FC<AdminPartnerFormModalProps> = ({
             <img
               src={logo}
               alt="Preview logo"
-              className="w-10 h-10 rounded border border-doff-border object-contain p-1 bg-slate-50 shrink-0"
+              className="w-10 h-10 rounded-sm border border-doff-border object-contain p-1 bg-slate-50 shrink-0"
             />
             <input
               type="text"
               value={logo}
               onChange={(e) => setLogo(e.target.value)}
               placeholder="/assets/brands/..."
-              className="flex-1 px-2.5 py-1.5 border border-doff-border rounded focus:outline-none focus:border-doff-navy font-mono"
+              className="flex-1 px-2.5 py-1.5 border border-doff-border rounded-sm focus:outline-none focus:border-doff-navy font-mono"
             />
-            <label className="px-2.5 py-1.5 bg-doff-subtle hover:bg-slate-200 text-doff-navy rounded border border-doff-border font-semibold cursor-pointer shrink-0">
+            <label className="px-2.5 py-1.5 bg-doff-subtle hover:bg-slate-200 text-doff-navy rounded-sm border border-doff-border font-semibold cursor-pointer shrink-0">
               Upload
               <input type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
             </label>

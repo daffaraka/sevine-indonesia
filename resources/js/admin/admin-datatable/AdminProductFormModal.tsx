@@ -141,7 +141,7 @@ export const AdminProductFormModal: React.FC<AdminProductFormModalProps> = ({
         />
 
         {error && (
-          <div className="p-2.5 rounded bg-red-50 border border-red-200 text-red-700 font-medium">
+          <div className="p-2.5 rounded-sm bg-red-50 border border-red-200 text-red-700 font-medium">
             {error}
           </div>
         )}
@@ -159,11 +159,21 @@ export const AdminProductFormModal: React.FC<AdminProductFormModalProps> = ({
           onChangeImages={(images) => setFormState((prev) => ({ ...prev, images }))}
         />
 
-        <div className="pt-3 border-t border-doff-border flex items-center justify-end gap-2">
-          <AdminButton variant="secondary" onClick={onClose}>
+        <div className="pt-3 border-t border-doff-border flex items-center justify-end gap-2.5">
+          <AdminButton
+            variant="secondary"
+            size="md"
+            className="w-[20%] min-w-fit py-2.5 rounded-md font-semibold whitespace-nowrap"
+            onClick={onClose}
+          >
             Tutup
           </AdminButton>
-          <AdminButton type="submit" variant="primary">
+          <AdminButton
+            type="submit"
+            variant="primary"
+            size="md"
+            className="w-[20%] min-w-fit py-2.5 rounded-md font-semibold whitespace-nowrap"
+          >
             {editingProduct ? 'Simpan Perubahan' : 'Simpan Produk'}
           </AdminButton>
         </div>

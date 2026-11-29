@@ -4,7 +4,7 @@ import {
   AdminProductItem,
   ProductStatus,
 } from '../../types/AdminDashboardTypes';
-import { exportRowsToCsv } from '../../services/AdminDashboardService';
+import { exportRowsToExcel } from '../../services/AdminDashboardService';
 import { useAdminProductTable } from './useAdminProductTable';
 import { AdminDatatableToolbar } from './AdminDatatableToolbar';
 import { AdminDatatableBulkBar } from './AdminDatatableBulkBar';
@@ -41,17 +41,18 @@ export const AdminProductDatatable: React.FC<AdminProductDatatableProps> = ({
   const [editingProduct, setEditingProduct] = useState<AdminProductItem | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<{ ids: number[]; label: string } | null>(null);
 
-  const exportList = (list: AdminProductItem[], label: string) => {
-    exportRowsToCsv(
-      'katalog-produk-sevine.csv',
+  const exportList = async (list: AdminProductItem[], label: string) => {
+    const filename = await exportRowsToExcel(
+      'katalog-produk-sevine',
+      'Katalog Produk',
       ['SKU', 'Nama Produk', 'Brand', 'Kategori', 'Kapasitas', 'Status'],
       list.map((p) => [p.sku, p.name, p.brand, p.category, p.capacity, p.status]),
     );
-    onShowAlert(`${list.length} data ${label} berhasil diunduh (CSV).`, 'success');
+    onShowAlert(`${list.length} data ${label} berhasil diunduh (${filename}).`, 'success');
   };
 
   return (
-    <div className="bg-white border border-doff-border rounded-lg overflow-hidden flex flex-col shadow-md">
+    <div className="bg-white border border-doff-border rounded-lg flex flex-col shadow-md">
       <AdminDatatableToolbar
         products={products}
         categories={categories}

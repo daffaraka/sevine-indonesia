@@ -109,7 +109,7 @@ export const AdminEventFormModal: React.FC<AdminEventFormModalProps> = ({
         />
 
         {error && (
-          <div className="p-2.5 rounded bg-red-50 border border-red-200 text-red-700 font-medium">
+          <div className="p-2.5 rounded-sm bg-red-50 border border-red-200 text-red-700 font-medium">
             {error}
           </div>
         )}
@@ -121,7 +121,7 @@ export const AdminEventFormModal: React.FC<AdminEventFormModalProps> = ({
             value={formState.title}
             onChange={(e) => setFormState((prev) => ({ ...prev, title: e.target.value }))}
             placeholder="Mis. Hello Market Solo #37"
-            className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy"
+            className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy"
           />
         </div>
 
@@ -133,7 +133,7 @@ export const AdminEventFormModal: React.FC<AdminEventFormModalProps> = ({
               value={formState.location}
               onChange={(e) => setFormState((prev) => ({ ...prev, location: e.target.value }))}
               placeholder="Solo Paragon Mall"
-              className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy"
+              className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy"
             />
           </div>
           <div>
@@ -143,7 +143,7 @@ export const AdminEventFormModal: React.FC<AdminEventFormModalProps> = ({
               value={formState.year}
               onChange={(e) => setFormState((prev) => ({ ...prev, year: e.target.value }))}
               placeholder="2026 / Official Exhibitor"
-              className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy"
+              className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy"
             />
           </div>
         </div>
@@ -154,7 +154,7 @@ export const AdminEventFormModal: React.FC<AdminEventFormModalProps> = ({
             rows={2}
             value={formState.description}
             onChange={(e) => setFormState((prev) => ({ ...prev, description: e.target.value }))}
-            className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy"
+            className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy"
           />
         </div>
 

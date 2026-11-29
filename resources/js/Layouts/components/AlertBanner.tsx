@@ -19,7 +19,7 @@ export const AlertBanner: React.FC<AlertBannerProps> = ({
 
   return (
     <div
-      className={`px-4 py-2.5 rounded-md border text-xs font-sans flex items-center justify-between shadow-sm ${styles[type]}`}
+      className={`px-4 py-2.5 rounded border text-xs font-sans flex items-center justify-between shadow-sm ${styles[type]}`}
       role="alert"
     >
       <span>{message}</span>

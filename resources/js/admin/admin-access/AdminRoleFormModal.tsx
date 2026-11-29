@@ -68,12 +68,12 @@ export const AdminRoleFormModal: React.FC<AdminRoleFormModalProps> = ({
       isOpen={isOpen}
       title={editingRole ? `Edit Role: ${editingRole.name}` : 'Buat Role Hak Akses Baru'}
       subtitle="Centang modul yang diizinkan untuk dibuka oleh staf dengan jabatan ini."
-      maxWidthClass="max-w-lg"
+      maxWidthClass="max-w-xl"
       onClose={onClose}
     >
       <form onSubmit={handleSubmit} className="space-y-4 text-xs">
         {error && (
-          <div className="p-2.5 rounded bg-red-50 border border-red-200 text-red-700 font-medium">
+          <div className="p-2.5 rounded-sm bg-red-50 border border-red-200 text-red-700 font-medium">
             {error}
           </div>
         )}
@@ -85,7 +85,7 @@ export const AdminRoleFormModal: React.FC<AdminRoleFormModalProps> = ({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Mis. Admin Konten & Event"
-            className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy"
+            className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy"
           />
         </div>
 
@@ -96,7 +96,7 @@ export const AdminRoleFormModal: React.FC<AdminRoleFormModalProps> = ({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Ringkasan tanggung jawab role ini..."
-            className="w-full px-3 py-2 border border-doff-border rounded-md focus:outline-none focus:border-doff-navy"
+            className="w-full px-3 py-2 border border-doff-border rounded focus:outline-none focus:border-doff-navy"
           />
         </div>
 
@@ -108,7 +108,7 @@ export const AdminRoleFormModal: React.FC<AdminRoleFormModalProps> = ({
               return (
                 <label
                   key={menu.key}
-                  className={`flex items-center gap-2 p-2.5 rounded-lg border cursor-pointer transition-colors ${
+                  className={`flex items-center gap-2 p-2.5 rounded-md border cursor-pointer transition-colors ${
                     checked
                       ? 'bg-blue-50/70 border-blue-200 text-doff-navy font-semibold'
                       : 'bg-slate-50 border-slate-200 text-slate-600'
@@ -118,7 +118,7 @@ export const AdminRoleFormModal: React.FC<AdminRoleFormModalProps> = ({
                     type="checkbox"
                     checked={checked}
                     onChange={() => togglePermission(menu.key)}
-                    className="rounded border-doff-border text-doff-navy"
+                    className="rounded-sm border-doff-border text-doff-navy"
                   />
                   <span>{menu.label}</span>
                 </label>
