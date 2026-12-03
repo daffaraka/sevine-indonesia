@@ -32,7 +32,7 @@ class AdminInertiaFlowTest extends TestCase
         $admin = User::where('email', 'admin@sevine.co.id')->firstOrFail();
         $this->assertTrue($admin->hasRole('admin'));
 
-        // 2. Akses Dashboard & seluruh 9 halaman Inertia terpisah per modul
+        // 2. Akses Dashboard & seluruh 8 halaman Inertia operasional (admin-only tanpa RBAC)
         $expectedPages = [
             '/admin'                => 'Admin/Overview',
             '/admin/monitoring'     => 'Admin/Monitoring',
@@ -42,7 +42,6 @@ class AdminInertiaFlowTest extends TestCase
             '/admin/careers'        => 'Admin/Careers',
             '/admin/events'         => 'Admin/Events',
             '/admin/collaborations' => 'Admin/Collaborations',
-            '/admin/access'         => 'Admin/Access',
         ];
 
         foreach ($expectedPages as $url => $component) {
@@ -50,8 +49,7 @@ class AdminInertiaFlowTest extends TestCase
                 ->assertOk()
                 ->assertInertia(fn (Assert $page) => $page
                     ->component($component)
-                    ->has('adminShell.menuCounts')
-                    ->has('adminShell.roles'));
+                    ->has('adminShell.menuCounts'));
         }
 
         // 3. Tambah produk via endpoint Inertia CRUD
@@ -74,7 +72,20 @@ class AdminInertiaFlowTest extends TestCase
         $this->delete("/admin/products/{$created->id}")->assertSessionHas('warning');
         $this->assertSoftDeleted('products', ['id' => $created->id]);
 
-        // 5. Logout
+        // 5. Edit profil sendiri (hanya nama & password)
+        $this->put('/admin/profile', [
+            'name'                  => 'Admin Sevine Baru',
+            'current_password'      => 'password',
+            'password'              => 'passwordbaru123',
+            'password_confirmation' => 'passwordbaru123',
+            'email'                 => 'hacker@example.com',
+        ])->assertSessionHas('success');
+
+        $admin->refresh();
+        $this->assertSame('Admin Sevine Baru', $admin->name);
+        $this->assertSame('admin@sevine.co.id', $admin->email);
+
+        // 6. Logout
         $this->post('/logout')->assertRedirect('/login');
         $this->assertGuest();
     }

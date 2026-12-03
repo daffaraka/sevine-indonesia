@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Services\AdminDashboardPayloadService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,6 +19,8 @@ class AuthenticatedSessionController extends Controller
     {
         return Inertia::render('Auth/Login', [
             'statusMessage' => session('status'),
+        ])->withViewData([
+            'pageTitle' => 'Masuk Backoffice - ' . config('app.name', 'Sevine Indonesia'),
         ]);
     }
 

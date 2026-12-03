@@ -3,13 +3,9 @@ import { usePage } from '@inertiajs/react';
 import {
   AdminInertiaSharedProps,
   AdminMenuKey,
-  AdminRoleItem,
   AlertState,
 } from '../types/AdminDashboardTypes';
-import {
-  ADMIN_MENU_DEFINITIONS,
-  INITIAL_ADMIN_ROLES,
-} from '../services/AdminDashboardService';
+import { ADMIN_MENU_DEFINITIONS } from '../services/AdminDashboardService';
 import {
   getMenuKeyFromUrl,
   logoutAdminSession,
@@ -17,6 +13,7 @@ import {
 } from '../services/AdminInertiaBridge';
 import { AdminDashboardLayout } from './AdminDashboardLayout';
 import { AlertBanner } from './components/AlertBanner';
+import { AdminProfileModal } from './components/AdminProfileModal';
 import { AdminShellContext } from './AdminShellContext';
 
 interface AdminInertiaShellProps {
@@ -27,23 +24,12 @@ export const AdminInertiaShell: React.FC<AdminInertiaShellProps> = ({ children }
   const { url, props } = usePage<AdminInertiaSharedProps>();
   const activeMenuKey = useMemo<AdminMenuKey>(() => getMenuKeyFromUrl(url), [url]);
 
-  const roles = useMemo<AdminRoleItem[]>(() => {
-    const serverRoles = props.adminShell?.roles;
-    return serverRoles && serverRoles.length > 0 ? serverRoles : INITIAL_ADMIN_ROLES;
-  }, [props.adminShell?.roles]);
-
-  const [activeRoleId, setActiveRoleId] = useState<string>(roles[0].id);
   const [headerSearch, setHeaderSearch] = useState<string>('');
   const [alert, setAlert] = useState<AlertState | null>(null);
+  const [isProfileModalOpen, setIsProfileModalOpen] = useState<boolean>(false);
   const [sessionChangeCount, setSessionChangeCount] = useState<number>(0);
   const [lastUpdatedAt, setLastUpdatedAt] = useState<string>('Tersinkron');
   const alertTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (!roles.some((role) => role.id === activeRoleId)) {
-      setActiveRoleId(roles[0].id);
-    }
-  }, [roles, activeRoleId]);
 
   const showAlert = useCallback((message: string, type: AlertState['type'] = 'info') => {
     setAlert({ message, type });
@@ -71,47 +57,19 @@ export const AdminInertiaShell: React.FC<AdminInertiaShellProps> = ({ children }
     else if (flash.info) showAlert(flash.info, 'info');
   }, [props.flash, showAlert]);
 
-  const activeRole = useMemo(
-    () => roles.find((role) => role.id === activeRoleId) || roles[0],
-    [roles, activeRoleId],
-  );
-
-  const allowedMenuKeys = useMemo(
-    () => new Set<AdminMenuKey>(activeRole ? activeRole.permissions : ['overview']),
-    [activeRole],
-  );
-
-  const visibleMenuItems = useMemo(
-    () => ADMIN_MENU_DEFINITIONS.filter((item) => allowedMenuKeys.has(item.key)),
-    [allowedMenuKeys],
-  );
-
   const activeMenuMeta = useMemo(
     () => ADMIN_MENU_DEFINITIONS.find((item) => item.key === activeMenuKey),
     [activeMenuKey],
   );
 
-  const switchActiveRole = useCallback(
-    (roleId: string) => {
-      const target = roles.find((role) => role.id === roleId);
-      if (!target) return;
-      setActiveRoleId(roleId);
-      showAlert(`Mode akses dialihkan ke role "${target.name}".`, 'info');
-      if (!target.permissions.includes(activeMenuKey)) {
-        visitAdminMenu(target.permissions[0] || 'overview');
-      }
-    },
-    [roles, activeMenuKey, showAlert],
-  );
-
   const handleHeaderSearch = useCallback(
     (query: string) => {
       setHeaderSearch(query);
-      if (query.trim() && activeMenuKey === 'overview' && allowedMenuKeys.has('products')) {
+      if (query.trim() && activeMenuKey === 'overview') {
         visitAdminMenu('products');
       }
     },
-    [activeMenuKey, allowedMenuKeys],
+    [activeMenuKey],
   );
 
   const handleNavClick = useCallback(() => {
@@ -123,10 +81,8 @@ export const AdminInertiaShell: React.FC<AdminInertiaShellProps> = ({ children }
       headerSearch,
       setHeaderSearch,
       showAlert,
-      activeRole,
-      switchActiveRole,
     }),
-    [headerSearch, showAlert, activeRole, switchActiveRole],
+    [headerSearch, showAlert],
   );
 
   return (
@@ -134,18 +90,16 @@ export const AdminInertiaShell: React.FC<AdminInertiaShellProps> = ({ children }
       <AdminDashboardLayout
         activeMenuTitle={activeMenuMeta?.title || 'Dashboard Admin'}
         activeMenuKey={activeMenuKey}
-        menuItems={visibleMenuItems}
+        menuItems={ADMIN_MENU_DEFINITIONS}
         menuCounts={props.adminShell?.menuCounts || {}}
-        roles={roles}
-        activeRole={activeRole}
         searchQuery={headerSearch}
         sessionChangeCount={sessionChangeCount}
         lastUpdatedAt={lastUpdatedAt}
         liveOnlineVisitors={props.liveOnlineVisitors ?? 0}
         userName={props.auth?.user?.name}
         onSearchChange={handleHeaderSearch}
-        onSwitchRole={switchActiveRole}
         onNavigateItem={handleNavClick}
+        onOpenEditProfile={() => setIsProfileModalOpen(true)}
         onLogout={logoutAdminSession}
       >
         {alert && (
@@ -157,6 +111,11 @@ export const AdminInertiaShell: React.FC<AdminInertiaShellProps> = ({ children }
         )}
         {children}
       </AdminDashboardLayout>
+      <AdminProfileModal
+        isOpen={isProfileModalOpen}
+        currentName={props.auth?.user?.name || 'Admin Sevine'}
+        onClose={() => setIsProfileModalOpen(false)}
+      />
     </AdminShellContext.Provider>
   );
 };

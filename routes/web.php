@@ -8,10 +8,11 @@ use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\MonitoringController;
 use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\ProductController;
-use App\Http\Controllers\Admin\RoleAccessController;
+use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\PublicProfileController;
 use App\Http\Controllers\TelemetryController;
+use App\Http\Middleware\EnsureActiveAdminUser;
 use App\Http\Middleware\TrackPublicVisitorMiddleware;
 use Illuminate\Support\Facades\Route;
 
@@ -53,24 +54,19 @@ Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
 
 /*
 |--------------------------------------------------------------------------
-| Panel Admin Backoffice (Spatie Role Default: admin)
+| Panel Admin Backoffice (Akses Admin Terautentikasi)
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'role:admin'])
+Route::middleware(['auth', EnsureActiveAdminUser::class])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
         Route::get('/', [DashboardOverviewController::class, 'overview'])->name('dashboard');
+        Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
         Route::get('/monitoring', [MonitoringController::class, 'index'])->name('monitoring');
-        Route::get('/products', [DashboardOverviewController::class, 'products'])->name('products.index');
-        Route::get('/categories', [DashboardOverviewController::class, 'categories'])->name('categories.index');
-        Route::get('/brands', [DashboardOverviewController::class, 'brands'])->name('brands.index');
-        Route::get('/careers', [DashboardOverviewController::class, 'careers'])->name('careers.index');
-        Route::get('/events', [DashboardOverviewController::class, 'events'])->name('events.index');
-        Route::get('/collaborations', [DashboardOverviewController::class, 'collaborations'])->name('collaborations.index');
-        Route::get('/access', [DashboardOverviewController::class, 'access'])->name('access.index');
 
         // Katalog Produk
+        Route::get('/products', [DashboardOverviewController::class, 'products'])->name('products.index');
         Route::post('/products', [ProductController::class, 'store'])->name('products.store');
         Route::put('/products/{product}', [ProductController::class, 'update'])->name('products.update');
         Route::delete('/products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
@@ -79,31 +75,32 @@ Route::middleware(['auth', 'role:admin'])
         Route::post('/products/import-csv', [ProductController::class, 'importCsv'])->name('products.import-csv');
 
         // Kategori Produk
+        Route::get('/categories', [DashboardOverviewController::class, 'categories'])->name('categories.index');
         Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
         Route::put('/categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
         Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
 
         // 5 Brand Ekosistem
+        Route::get('/brands', [DashboardOverviewController::class, 'brands'])->name('brands.index');
         Route::put('/brands/{brand}', [BrandController::class, 'update'])->name('brands.update');
 
         // Lowongan Kerja
+        Route::get('/careers', [DashboardOverviewController::class, 'careers'])->name('careers.index');
+        Route::get('/careers/create', [CareerController::class, 'create'])->name('careers.create');
         Route::post('/careers', [CareerController::class, 'store'])->name('careers.store');
         Route::put('/careers/{career}', [CareerController::class, 'update'])->name('careers.update');
         Route::patch('/careers/{career}/toggle-status', [CareerController::class, 'toggleStatus'])->name('careers.toggle');
         Route::delete('/careers/{career}', [CareerController::class, 'destroy'])->name('careers.destroy');
 
         // Dokumentasi Event
+        Route::get('/events', [DashboardOverviewController::class, 'events'])->name('events.index');
         Route::post('/events', [EventController::class, 'store'])->name('events.store');
         Route::put('/events/{event}', [EventController::class, 'update'])->name('events.update');
         Route::delete('/events/{event}', [EventController::class, 'destroy'])->name('events.destroy');
 
         // Mitra Kolaborasi
+        Route::get('/collaborations', [DashboardOverviewController::class, 'collaborations'])->name('collaborations.index');
         Route::post('/partners', [PartnerController::class, 'store'])->name('partners.store');
         Route::put('/partners/{partner}', [PartnerController::class, 'update'])->name('partners.update');
         Route::delete('/partners/{partner}', [PartnerController::class, 'destroy'])->name('partners.destroy');
-
-        // Hak Akses & Role (Spatie Permission)
-        Route::post('/roles', [RoleAccessController::class, 'store'])->name('roles.store');
-        Route::put('/roles/{role}', [RoleAccessController::class, 'update'])->name('roles.update');
-        Route::delete('/roles/{role}', [RoleAccessController::class, 'destroy'])->name('roles.destroy');
     });

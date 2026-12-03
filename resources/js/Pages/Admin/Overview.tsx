@@ -8,7 +8,6 @@ import {
   AdminProductItem,
 } from '../../types/AdminDashboardTypes';
 import { renderAdminPersistentLayout } from '../../Layouts/AdminInertiaShell';
-import { useAdminShell } from '../../Layouts/AdminShellContext';
 import { visitAdminMenu } from '../../services/AdminInertiaBridge';
 import { AdminOverviewSection } from '../../admin/admin-overview/AdminOverviewSection';
 
@@ -29,8 +28,6 @@ function OverviewPage({
   events,
   partners,
 }: OverviewPageProps) {
-  const { activeRole } = useAdminShell();
-
   return (
     <>
       <Head title="Ringkasan Utama" />
@@ -41,7 +38,6 @@ function OverviewPage({
         careers={careers}
         events={events}
         partners={partners}
-        activeRole={activeRole}
         onNavigateMenu={visitAdminMenu}
       />
     </>

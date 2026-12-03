@@ -1,9 +1,10 @@
 import React from 'react';
 import { Link } from '@inertiajs/react';
-import { CheckCircle2, ExternalLink, Menu, Search, Shield, X } from 'lucide-react';
-import { AdminMenuKey, AdminRoleItem } from '../../types/AdminDashboardTypes';
+import { CheckCircle2, ExternalLink, Menu, Search, X } from 'lucide-react';
+import { AdminMenuKey } from '../../types/AdminDashboardTypes';
 import { PUBLIC_URL_BY_MENU } from '../../admin/admin-shared/PublicSyncBadge';
 import { ADMIN_ROUTE_BY_MENU } from '../../services/AdminInertiaBridge';
+import { AdminHeaderAccountMenu } from './AdminHeaderAccountMenu';
 
 interface AdminHeaderProps {
   onOpenMobileSidebar: () => void;
@@ -11,13 +12,13 @@ interface AdminHeaderProps {
   activeMenuTitle?: string;
   searchQuery: string;
   onSearchChange: (value: string) => void;
-  roles: AdminRoleItem[];
-  activeRoleId: string;
-  onSwitchRole: (roleId: string) => void;
   sessionChangeCount?: number;
   lastUpdatedAt?: string;
   liveOnlineVisitors?: number;
   canOpenMonitoring?: boolean;
+  userName?: string;
+  onOpenEditProfile: () => void;
+  onLogout?: () => void;
 }
 
 export const AdminHeader: React.FC<AdminHeaderProps> = ({
@@ -26,13 +27,13 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
   activeMenuTitle = 'Ringkasan Utama',
   searchQuery,
   onSearchChange,
-  roles,
-  activeRoleId,
-  onSwitchRole,
   sessionChangeCount = 0,
   lastUpdatedAt = 'Tersinkron',
   liveOnlineVisitors = 0,
   canOpenMonitoring = false,
+  userName = 'Admin Sevine',
+  onOpenEditProfile,
+  onLogout,
 }) => {
   const publicTarget = PUBLIC_URL_BY_MENU[activeMenuKey] || PUBLIC_URL_BY_MENU.overview;
 
@@ -57,7 +58,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
         </div>
       </div>
 
-      {/* Right: Live Visitors, Sync Status, Public Link, Search & Role Switcher */}
+      {/* Right: Live Visitors, Sync Status, Public Link & Search */}
       <div className="flex items-center gap-2 shrink-0">
         {canOpenMonitoring && (
           <Link
@@ -124,22 +125,11 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
           )}
         </div>
 
-        {/* Role Switcher untuk simulasi RBAC */}
-        <label className="flex items-center gap-1.5 bg-[#1B2E4B] border border-slate-700 px-2.5 py-1 rounded-sm text-[11px] font-mono text-slate-200 shadow-sm">
-          <Shield className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-          <select
-            value={activeRoleId}
-            onChange={(e) => onSwitchRole(e.target.value)}
-            aria-label="Simulasi Role Akses"
-            className="bg-transparent text-white text-[11px] font-medium focus:outline-none cursor-pointer"
-          >
-            {roles.map((role) => (
-              <option key={role.id} value={role.id} className="bg-[#132238] text-white">
-                {role.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <AdminHeaderAccountMenu
+          userName={userName}
+          onOpenEditProfile={onOpenEditProfile}
+          onLogout={onLogout}
+        />
       </div>
     </header>
   );

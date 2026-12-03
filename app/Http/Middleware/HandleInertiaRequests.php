@@ -11,11 +11,10 @@ use App\Models\ProductCategory;
 use App\Models\VisitorSession;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
-use Spatie\Permission\Models\Role;
 
 /**
  * Middleware standar Inertia.js untuk membagikan props global (auth user,
- * role & permission Spatie, flash alert, dan ringkasan ringan sidebar/header).
+ * flash alert, dan ringkasan ringan sidebar/header admin).
  */
 class HandleInertiaRequests extends Middleware
 {
@@ -35,11 +34,9 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'auth' => [
                 'user' => $user ? [
-                    'id'          => $user->id,
-                    'name'        => $user->name,
-                    'email'       => $user->email,
-                    'roles'       => $user->getRoleNames()->values(),
-                    'permissions' => $user->getAllPermissions()->pluck('name')->values(),
+                    'id'    => $user->id,
+                    'name'  => $user->name,
+                    'email' => $user->email,
                 ] : null,
             ],
             'flash' => [
@@ -69,19 +66,7 @@ class HandleInertiaRequests extends Middleware
                 'careers'        => (string) Career::where('is_active', true)->count(),
                 'events'         => (string) Event::count(),
                 'collaborations' => (string) Partner::count(),
-                'access'         => (string) Role::count(),
             ],
-            'roles' => Role::with('permissions')
-                ->orderBy('id')
-                ->get()
-                ->map(fn (Role $role) => [
-                    'id'          => (string) $role->id,
-                    'name'        => $role->name,
-                    'description' => $role->getAttribute('description') ?? 'Role akses Spatie Permission',
-                    'permissions' => $role->permissions->pluck('name')->values()->all(),
-                    'isSystem'    => (bool) $role->getAttribute('is_system'),
-                ])
-                ->all(),
         ];
     }
 }

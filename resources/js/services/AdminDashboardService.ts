@@ -63,12 +63,6 @@ export const ADMIN_MENU_DEFINITIONS: AdminMenuMeta[] = [
     title: 'Kemitraan & Klien Korporasi (B2B)',
     group: 'PUBLIKASI & REKRUTMEN',
   },
-  {
-    key: 'access',
-    label: 'Hak Akses & Role',
-    title: 'Pengaturan Hak Akses Staf (RBAC)',
-    group: 'PENGATURAN',
-  },
 ];
 
 export const INITIAL_ADMIN_CATEGORIES: AdminCategoryItem[] = [
@@ -329,6 +323,7 @@ export const INITIAL_ADMIN_ROLES: AdminRoleItem[] = [
       'careers',
       'events',
       'collaborations',
+      'users',
       'access',
     ],
     isSystem: true,

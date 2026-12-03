@@ -7,7 +7,6 @@ import {
   AdminMenuKey,
   AdminPartnerItem,
   AdminProductItem,
-  AdminRoleItem,
 } from '../../types/AdminDashboardTypes';
 import { AdminOverviewKpiStrip } from './AdminOverviewKpiStrip';
 import { AdminActionItemsCard } from './AdminActionItemsCard';
@@ -20,7 +19,6 @@ interface AdminOverviewSectionProps {
   careers: AdminCareerItem[];
   events: AdminEventItem[];
   partners: AdminPartnerItem[];
-  activeRole: AdminRoleItem;
   onNavigateMenu: (key: AdminMenuKey) => void;
 }
 
@@ -31,10 +29,9 @@ export const AdminOverviewSection: React.FC<AdminOverviewSectionProps> = ({
   careers,
   events,
   partners,
-  activeRole,
   onNavigateMenu,
 }) => {
-  const canOpen = (key: AdminMenuKey) => activeRole.permissions.includes(key);
+  const canOpen = () => true;
 
   return (
     <div className="space-y-5">
