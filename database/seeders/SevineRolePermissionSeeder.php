@@ -24,6 +24,7 @@ class SevineRolePermissionSeeder extends Seeder
             'careers',
             'events',
             'collaborations',
+            'users',
             'access',
         ];
 

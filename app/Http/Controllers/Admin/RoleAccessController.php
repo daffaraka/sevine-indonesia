@@ -51,6 +51,11 @@ class RoleAccessController extends Controller
             return back()->with('warning', 'Role sistem default tidak dapat dihapus.');
         }
 
+        $assignedUsersCount = $role->users()->count();
+        if ($assignedUsersCount > 0) {
+            return back()->with('warning', "Role \"{$role->name}\" masih digunakan oleh {$assignedUsersCount} user.");
+        }
+
         $name = $role->name;
         $role->delete();
         app()[PermissionRegistrar::class]->forgetCachedPermissions();

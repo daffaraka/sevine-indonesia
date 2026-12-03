@@ -11,6 +11,7 @@ import {
   Package,
   ShieldCheck,
   Store,
+  Users,
 } from 'lucide-react';
 import { AdminMenuKey, AdminMenuMeta } from '../../types/AdminDashboardTypes';
 import { ADMIN_ROUTE_BY_MENU } from '../../services/AdminInertiaBridge';
@@ -24,6 +25,7 @@ const MENU_ICONS: Record<AdminMenuKey, LucideIcon> = {
   careers: Briefcase,
   events: Camera,
   collaborations: Handshake,
+  users: Users,
   access: ShieldCheck,
 };
 

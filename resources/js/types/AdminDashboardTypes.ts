@@ -7,6 +7,7 @@ export type AdminMenuKey =
   | 'events'
   | 'careers'
   | 'collaborations'
+  | 'users'
   | 'access';
 
 export type BrandCategory = 'SEVINE' | 'klou' | 'LALUNA' | 'ASSAIF' | 'NABIRA';
@@ -92,6 +93,35 @@ export interface AdminRoleItem {
   description: string;
   permissions: AdminMenuKey[];
   isSystem?: boolean;
+  usersCount?: number;
+}
+
+export interface AdminUserRoleRef {
+  id: string;
+  name: string;
+}
+
+export interface AdminUserItem {
+  id: string;
+  name: string;
+  email: string;
+  isActive: boolean;
+  roles: AdminUserRoleRef[];
+  roleIds: string[];
+  directPermissions: AdminMenuKey[];
+  allPermissions: AdminMenuKey[];
+  lastLoginAt: string;
+  createdAt: string;
+}
+
+export interface AdminUserMutationPayload {
+  name: string;
+  email: string;
+  password?: string;
+  password_confirmation?: string;
+  roleIds: number[];
+  directPermissions: AdminMenuKey[];
+  isActive: boolean;
 }
 
 export interface MetricStatItem {
@@ -206,6 +236,7 @@ export interface AdminDashboardServerProps extends AdminInertiaSharedProps {
   careers?: AdminCareerItem[];
   events?: AdminEventItem[];
   partners?: AdminPartnerItem[];
+  users?: AdminUserItem[];
   roles?: AdminRoleItem[];
   monitoring?: AdminMonitoringServerPayload;
 }

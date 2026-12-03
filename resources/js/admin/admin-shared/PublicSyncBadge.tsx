@@ -78,5 +78,6 @@ export const PUBLIC_URL_BY_MENU: Record<AdminMenuKey, { href: string; label: str
   careers: { href: '/#careers', label: 'Lihat Portal Publik' },
   events: { href: '/#events', label: 'Lihat Galeri Event' },
   collaborations: { href: '/#partners', label: 'Lihat Bagian Mitra' },
+  users: { href: '/', label: 'Lihat Website' },
   access: { href: '/', label: 'Lihat Website' },
 };

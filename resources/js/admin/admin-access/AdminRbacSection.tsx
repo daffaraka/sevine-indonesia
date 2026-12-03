@@ -68,7 +68,14 @@ export const AdminRbacSection: React.FC<AdminRbacSectionProps> = ({
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h4 className="font-bold text-sm text-doff-navy">{role.name}</h4>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h4 className="font-bold text-sm text-doff-navy">{role.name}</h4>
+                      {typeof role.usersCount === 'number' && (
+                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-100 text-doff-slate border border-slate-200">
+                          {role.usersCount} user
+                        </span>
+                      )}
+                    </div>
                     <p className="text-[11px] text-slate-500 mt-0.5">{role.description}</p>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">

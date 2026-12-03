@@ -13,6 +13,7 @@ export const ADMIN_ROUTE_BY_MENU: Record<AdminMenuKey, string> = {
   careers: '/admin/careers',
   events: '/admin/events',
   collaborations: '/admin/collaborations',
+  users: '/admin/users',
   access: '/admin/access',
 };
 
@@ -46,10 +47,14 @@ export function submitInertiaMutation(
   url: string,
   payload?: Record<string, unknown>,
   onError?: ErrorHandler,
+  onSuccess?: () => void,
 ): void {
   const options = {
     preserveScroll: true,
     preserveState: true,
+    onSuccess: () => {
+      if (onSuccess) onSuccess();
+    },
     onError: (errors: Record<string, string>) => {
       if (onError) onError(extractFirstError(errors));
     },

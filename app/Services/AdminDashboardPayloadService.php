@@ -10,12 +10,40 @@ use App\Models\Event;
 use App\Models\Partner;
 use App\Models\Product;
 use App\Models\ProductCategory;
+use App\Models\User;
 use App\Models\VisitorSession;
 use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role;
 
 class AdminDashboardPayloadService
 {
+    public const MENU_ROUTE_MAP = [
+        'overview'       => 'admin.dashboard',
+        'monitoring'     => 'admin.monitoring',
+        'products'       => 'admin.products.index',
+        'categories'     => 'admin.categories.index',
+        'brands'         => 'admin.brands.index',
+        'careers'        => 'admin.careers.index',
+        'events'         => 'admin.events.index',
+        'collaborations' => 'admin.collaborations.index',
+        'users'          => 'admin.users.index',
+        'access'         => 'admin.access.index',
+    ];
+
+    public static function firstPermittedRouteName(User $user): string
+    {
+        if ($user->hasRole('admin')) {
+            return 'admin.dashboard';
+        }
+
+        foreach (self::MENU_ROUTE_MAP as $permission => $routeName) {
+            if ($user->can($permission)) {
+                return $routeName;
+            }
+        }
+
+        return 'admin.dashboard';
+    }
     public function buildOverviewProps(): array
     {
         return [
@@ -85,6 +113,14 @@ class AdminDashboardPayloadService
     public function buildAccessPageProps(): array
     {
         return [
+            'roles' => $this->mapRoles(),
+        ];
+    }
+
+    public function buildUsersPageProps(): array
+    {
+        return [
+            'users' => $this->mapUsers(),
             'roles' => $this->mapRoles(),
         ];
     }
@@ -261,6 +297,7 @@ class AdminDashboardPayloadService
     private function mapRoles(): array
     {
         return Role::with('permissions')
+            ->withCount('users')
             ->orderBy('id')
             ->get()
             ->map(fn (Role $role) => [
@@ -269,6 +306,30 @@ class AdminDashboardPayloadService
                 'description' => $role->getAttribute('description') ?? 'Role akses Spatie Permission',
                 'permissions' => $role->permissions->pluck('name')->values()->all(),
                 'isSystem'    => (bool) $role->getAttribute('is_system'),
+                'usersCount'  => (int) $role->users_count,
+            ])
+            ->all();
+    }
+
+    private function mapUsers(): array
+    {
+        return User::with(['roles.permissions', 'permissions'])
+            ->orderBy('id')
+            ->get()
+            ->map(fn (User $user) => [
+                'id'                => (string) $user->id,
+                'name'              => $user->name,
+                'email'             => $user->email,
+                'isActive'          => (bool) $user->is_active,
+                'roles'             => $user->roles->map(fn (Role $role) => [
+                    'id'   => (string) $role->id,
+                    'name' => $role->name,
+                ])->values()->all(),
+                'roleIds'           => $user->roles->pluck('id')->map(fn ($id) => (string) $id)->values()->all(),
+                'directPermissions' => $user->getDirectPermissions()->pluck('name')->values()->all(),
+                'allPermissions'    => $user->getAllPermissions()->pluck('name')->values()->all(),
+                'lastLoginAt'       => $user->last_login_at?->translatedFormat('d M Y, H:i') ?? 'Belum pernah login',
+                'createdAt'         => $user->created_at?->translatedFormat('d M Y') ?? '-',
             ])
             ->all();
     }
