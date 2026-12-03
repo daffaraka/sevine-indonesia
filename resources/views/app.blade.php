@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title inertia>{{ config('app.name', 'CV. Sevine Indonesia') }}</title>
+    <title inertia>{{ $pageTitle ?? config('app.name', 'Sevine Indonesia') }}</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

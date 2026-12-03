@@ -1,4 +1,4 @@
-import { useState, useEffect, FormEvent } from 'react';
+import { useState, FormEvent } from 'react';
 import { router } from '@inertiajs/react';
 
 export interface AuthLoginFormErrors {
@@ -22,10 +22,6 @@ export function useAuthLoginForm({
   const [showForgotHelp, setShowForgotHelp] = useState(false);
   const [processing, setProcessing] = useState(false);
   const [localErrors, setLocalErrors] = useState<AuthLoginFormErrors>({});
-
-  useEffect(() => {
-    document.title = 'Masuk Backoffice - CV. Sevine Indonesia';
-  }, []);
 
   const emailError = localErrors.email || serverErrors?.email || '';
   const passwordError = localErrors.password || serverErrors?.password || '';
