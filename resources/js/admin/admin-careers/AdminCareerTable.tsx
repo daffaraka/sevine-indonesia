@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, MapPin } from 'lucide-react';
+import { ExternalLink, Info, MapPin } from 'lucide-react';
 import { AdminCareerItem } from '../../types/AdminDashboardTypes';
 import { AdminTooltip } from '../admin-shared/AdminTooltip';
 import { PublicVisibilityBadge } from '../admin-shared/PublicSyncBadge';
@@ -43,7 +43,7 @@ export const AdminCareerTable: React.FC<AdminCareerTableProps> = ({
         <thead className="bg-doff-subtle/80 text-doff-muted font-mono text-[11px] uppercase tracking-wider border-b border-doff-border">
           <tr>
             <th
-              className="p-3 font-semibold cursor-pointer hover:text-doff-navy hover:bg-doff-subtle transition-colors select-none"
+              className="p-3 w-[26%] max-w-[260px] font-semibold cursor-pointer hover:text-doff-navy hover:bg-doff-subtle transition-colors select-none"
               onClick={() => onSort('title')}
             >
               <AdminTooltip
@@ -72,14 +72,35 @@ export const AdminCareerTable: React.FC<AdminCareerTableProps> = ({
             </th>
             <th className="p-3 font-semibold">Tipe</th>
             <th className="p-3 font-semibold">Tautan Lamaran</th>
-            <th className="p-3 font-semibold">Status</th>
+            <th className="p-3 font-semibold">
+              <AdminTooltip
+                content="Klik tombol Aktif/Ditutup untuk mengubah status rekrutmen"
+                sublabel="Menandakan apakah posisi masih menerima lamaran"
+              >
+                <span className="inline-flex items-center gap-1 cursor-help">
+                  <span>Status Pekerjaan</span>
+                  <Info className="w-3 h-3 text-doff-muted" />
+                </span>
+              </AdminTooltip>
+            </th>
+            <th className="p-3 font-semibold">
+              <AdminTooltip
+                content="Status visibilitas lowongan di portal karir publik"
+                sublabel="Tayang = tampil di website publik, Arsip = tersembunyi"
+              >
+                <span className="inline-flex items-center gap-1 cursor-help">
+                  <span>Publikasi</span>
+                  <Info className="w-3 h-3 text-doff-muted" />
+                </span>
+              </AdminTooltip>
+            </th>
             <th className="p-3 font-semibold text-left">Aksi</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-doff-border/70 font-mono bg-white">
           {items.length === 0 ? (
             <tr>
-              <td colSpan={6} className="p-8 text-center text-doff-muted font-sans">
+              <td colSpan={7} className="p-8 text-center text-doff-muted font-sans">
                 Tidak ada data lowongan yang sesuai kriteria filter.
               </td>
             </tr>
@@ -89,10 +110,12 @@ export const AdminCareerTable: React.FC<AdminCareerTableProps> = ({
                 key={item.id}
                 className="transition-colors odd:bg-white even:bg-doff-subtle/60 hover:bg-blue-100/60"
               >
-                <td className="p-3">
-                  <div className="min-w-0 space-y-0.5">
-                    <p className="font-sans font-medium text-doff-navy">{item.title}</p>
-                    <span className="inline-block px-1.5 py-0.2 rounded-sm text-[10px] font-mono uppercase bg-doff-subtle border border-doff-border text-doff-muted">
+                <td className="p-3 w-[26%] max-w-[260px]">
+                  <div className="min-w-0 max-w-[240px] space-y-0.5">
+                    <p className="font-sans font-medium text-doff-navy truncate" title={item.title}>
+                      {item.title}
+                    </p>
+                    <span className="inline-block max-w-full truncate px-1.5 py-0.2 rounded-sm text-[10px] font-mono uppercase bg-doff-subtle border border-doff-border text-doff-muted">
                       {item.division}
                     </span>
                   </div>
@@ -120,24 +143,25 @@ export const AdminCareerTable: React.FC<AdminCareerTableProps> = ({
                   </a>
                 </td>
                 <td className="p-3 whitespace-nowrap">
-                  <div className="flex flex-col items-start gap-1">
-                    <button
-                      type="button"
-                      onClick={() => onToggleStatus(item.id)}
-                      className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] border font-mono font-medium shadow-2xs cursor-pointer transition-colors ${
-                        item.isActive
-                          ? 'text-emerald-700 bg-emerald-50 border-emerald-200 hover:bg-emerald-100'
-                          : 'text-doff-muted bg-doff-subtle border-doff-border hover:bg-slate-200'
-                      }`}
-                    >
-                      {item.isActive ? 'Aktif' : 'Ditutup'}
-                    </button>
-                    <PublicVisibilityBadge
-                      isPublished={item.isActive}
-                      publishedLabel="Tayang"
-                      hiddenLabel="Arsip"
-                    />
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onToggleStatus(item.id)}
+                    className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] border font-mono font-medium shadow-2xs cursor-pointer transition-colors ${
+                      item.isActive
+                        ? 'text-emerald-700 bg-emerald-50 border-emerald-200 hover:bg-emerald-100'
+                        : 'text-amber-700 bg-amber-50 border-amber-200 hover:bg-amber-100'
+                    }`}
+                  >
+                    {item.isActive ? 'Aktif' : 'Ditutup'}
+                  </button>
+                </td>
+                <td className="p-3 whitespace-nowrap">
+                  <PublicVisibilityBadge
+                    isPublished={item.isActive}
+                    publishedLabel="Tayang"
+                    hiddenLabel="Arsip"
+                    publishedTone="sky"
+                  />
                 </td>
                 <td className="p-3 text-left whitespace-nowrap">
                   <div className="inline-flex items-center gap-1.5">

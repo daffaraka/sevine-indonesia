@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { router } from '@inertiajs/react';
 import { AdminCareerItem } from '../../types/AdminDashboardTypes';
 import { AdminDatatablePagination } from '../admin-datatable/AdminDatatablePagination';
 import { AdminDeleteConfirmModal } from '../admin-shared/AdminDeleteConfirmModal';
@@ -93,8 +94,7 @@ export const AdminCareersSection: React.FC<AdminCareersSectionProps> = ({
           setCurrentPage(1);
         }}
         onAddCareer={() => {
-          setEditingCareer(null);
-          setIsModalOpen(true);
+          router.visit('/admin/careers/create');
         }}
       />
 

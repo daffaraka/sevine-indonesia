@@ -1,7 +1,8 @@
 import React from 'react';
-import { ChevronLeft, ChevronRight, LogOut, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AdminMenuKey, AdminMenuMeta } from '../../types/AdminDashboardTypes';
 import { AdminSidebarNavGroup } from './AdminSidebarNavGroup';
+import { AdminSidebarAccountMenu } from './AdminSidebarAccountMenu';
 
 interface AdminSidebarProps {
   isCollapsed: boolean;
@@ -14,6 +15,7 @@ interface AdminSidebarProps {
   onToggleCollapse: () => void;
   onCloseMobile: () => void;
   onNavigateItem?: () => void;
+  onOpenEditProfile: () => void;
   onLogout?: () => void;
 }
 
@@ -28,15 +30,10 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
   onToggleCollapse,
   onCloseMobile,
   onNavigateItem,
+  onOpenEditProfile,
   onLogout,
 }) => {
   const groups = Array.from(new Set(menuItems.map((item) => item.group)));
-  const initials = userName
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() || '')
-    .join('');
 
   return (
     <>
@@ -48,10 +45,25 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       )}
 
       <aside
-        className={`fixed lg:static top-0 bottom-0 left-0 z-50 bg-[#071c3b] border-r border-slate-700/60 shadow-md transition-all duration-300 flex flex-col text-slate-100 ${
+        className={`fixed lg:relative inset-y-0 left-0 z-50 h-dvh lg:h-full shrink-0 bg-[#071c3b] border-r border-slate-700/60 shadow-md transition-all duration-300 flex flex-col text-slate-100 ${
           isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         } ${isCollapsed ? 'w-16' : 'w-64'}`}
       >
+        {/* Desktop Right-Edge Centered Collapse Toggle */}
+        <button
+          type="button"
+          onClick={onToggleCollapse}
+          title={isCollapsed ? 'Perluas Sidebar' : 'Ciutkan Sidebar'}
+          aria-label={isCollapsed ? 'Perluas Sidebar' : 'Ciutkan Sidebar'}
+          className="hidden lg:flex items-center justify-center w-6 h-8 rounded-md bg-white hover:bg-slate-100 text-doff-navy border border-slate-200 shadow-doff-sm absolute top-1/2 -translate-y-1/2 -right-3 z-30 transition-colors cursor-pointer"
+        >
+          {isCollapsed ? (
+            <ChevronRight className="w-3.5 h-3.5" />
+          ) : (
+            <ChevronLeft className="w-3.5 h-3.5" />
+          )}
+        </button>
+
         {/* Brand Header */}
         <div className="h-14 border-b border-slate-700/60 px-4 flex items-center justify-between shrink-0 bg-[#132238]">
           <div className="flex items-center gap-3 overflow-hidden">
@@ -84,7 +96,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 overflow-y-auto px-2.5 py-4 space-y-5 text-xs">
+        <nav className="flex-1 min-h-0 overflow-y-auto px-2.5 py-3 space-y-3.5 text-xs">
           {groups.map((group) => (
             <AdminSidebarNavGroup
               key={group}
@@ -99,45 +111,17 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
           ))}
         </nav>
 
-        {/* Sidebar Footer */}
-        <div className="p-3 border-t border-slate-700/60 shrink-0 flex items-center justify-between gap-2 bg-[#132238]">
-          <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-7 h-7 rounded-sm bg-blue-700 border border-blue-500 flex items-center justify-center font-mono text-xs font-semibold text-white shrink-0 shadow-2xs">
-              {initials || 'AD'}
-            </div>
-            {!isCollapsed && (
-              <div className="truncate">
-                <p className="text-xs font-semibold text-white truncate">{userName}</p>
-                <p className="text-[10px] text-slate-400 font-mono truncate">{activeRoleName}</p>
-              </div>
-            )}
-          </div>
-          <div className="flex items-center gap-1 shrink-0">
-            {onLogout && (
-              <button
-                type="button"
-                onClick={onLogout}
-                title="Keluar (Logout)"
-                aria-label="Keluar dari Dashboard Admin"
-                className="p-1.5 rounded-sm hover:bg-red-500/20 text-slate-400 hover:text-red-300 transition-colors cursor-pointer"
-              >
-                <LogOut className="w-4 h-4" />
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={onToggleCollapse}
-              title={isCollapsed ? 'Perluas Sidebar' : 'Ciutkan Sidebar'}
-              className="hidden lg:flex p-1.5 rounded-sm hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer"
-            >
-              {isCollapsed ? (
-                <ChevronRight className="w-4 h-4" />
-              ) : (
-                <ChevronLeft className="w-4 h-4" />
-              )}
-            </button>
-          </div>
-        </div>
+        {/* Sidebar Account Footer (Always Visible at Bottom) */}
+        <AdminSidebarAccountMenu
+          isCollapsed={isCollapsed}
+          userName={userName}
+          activeRoleName={activeRoleName}
+          onOpenEditProfile={() => {
+            onCloseMobile();
+            onOpenEditProfile();
+          }}
+          onLogout={onLogout}
+        />
       </aside>
     </>
   );

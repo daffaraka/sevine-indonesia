@@ -9,9 +9,16 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class CareerController extends Controller
 {
+    public function create(): Response
+    {
+        return Inertia::render('Admin/CareerCreate');
+    }
+
     public function store(Request $request): RedirectResponse
     {
         $validated = $this->validateCareer($request);
@@ -30,7 +37,9 @@ class CareerController extends Controller
 
         ActivityLog::record('Lowongan Kerja', 'create', $career->title);
 
-        return back()->with('success', "Lowongan \"{$career->title}\" berhasil dipublikasikan.");
+        return redirect()
+            ->route('admin.careers.index')
+            ->with('success', "Lowongan \"{$career->title}\" berhasil dipublikasikan.");
     }
 
     public function update(Request $request, Career $career): RedirectResponse
