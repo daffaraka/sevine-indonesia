@@ -1,6 +1,5 @@
 import React from 'react';
-import { AdminMenuKey, AdminUserItem } from '../../types/AdminDashboardTypes';
-import { ADMIN_MENU_DEFINITIONS } from '../../services/AdminDashboardService';
+import { AdminUserItem } from '../../types/AdminDashboardTypes';
 import { AdminTooltip } from '../admin-shared/AdminTooltip';
 import {
   TableDeleteActionButton,
@@ -19,10 +18,6 @@ interface AdminUserTableProps {
   onEdit: (user: AdminUserItem) => void;
   onDelete: (user: AdminUserItem) => void;
 }
-
-const MENU_LABEL_BY_KEY = Object.fromEntries(
-  ADMIN_MENU_DEFINITIONS.map((menu) => [menu.key, menu.label]),
-) as Record<AdminMenuKey, string>;
 
 export const AdminUserTable: React.FC<AdminUserTableProps> = ({
   items,
@@ -58,8 +53,6 @@ export const AdminUserTable: React.FC<AdminUserTableProps> = ({
                 </span>
               </AdminTooltip>
             </th>
-            <th className="p-3 font-semibold">Role RBAC</th>
-            <th className="p-3 font-semibold">Akses Modul</th>
             <th className="p-3 font-semibold">Login Terakhir</th>
             <th
               className="p-3 font-semibold cursor-pointer hover:text-doff-navy hover:bg-doff-subtle transition-colors select-none"
@@ -81,15 +74,13 @@ export const AdminUserTable: React.FC<AdminUserTableProps> = ({
         <tbody className="divide-y divide-doff-border/70 font-mono bg-white">
           {items.length === 0 ? (
             <tr>
-              <td colSpan={6} className="p-8 text-center text-doff-muted font-sans">
+              <td colSpan={4} className="p-8 text-center text-doff-muted font-sans">
                 Tidak ada data user yang sesuai kriteria filter.
               </td>
             </tr>
           ) : (
             items.map((user) => {
               const isSelf = user.id === currentUserId;
-              const previewPerms = user.allPermissions.slice(0, 3);
-              const extraPermCount = Math.max(0, user.allPermissions.length - previewPerms.length);
 
               return (
                 <tr
@@ -107,52 +98,6 @@ export const AdminUserTable: React.FC<AdminUserTableProps> = ({
                         )}
                       </div>
                       <p className="text-[11px] font-mono text-doff-muted truncate">{user.email}</p>
-                    </div>
-                  </td>
-
-                  <td className="p-3">
-                    <div className="flex flex-wrap gap-1">
-                      {user.roles.length > 0 ? (
-                        user.roles.map((role) => (
-                          <span
-                            key={role.id}
-                            className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200"
-                          >
-                            {role.name}
-                          </span>
-                        ))
-                      ) : (
-                        <span className="text-[10px] text-doff-muted">Belum ada role</span>
-                      )}
-                    </div>
-                  </td>
-
-                  <td className="p-3">
-                    <div className="flex flex-wrap items-center gap-1 max-w-xs">
-                      {previewPerms.map((perm) => (
-                        <span
-                          key={perm}
-                          className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-100 text-doff-navy border border-slate-200"
-                        >
-                          {MENU_LABEL_BY_KEY[perm] || perm}
-                        </span>
-                      ))}
-                      {extraPermCount > 0 && (
-                        <AdminTooltip
-                          content={user.allPermissions
-                            .map((perm) => MENU_LABEL_BY_KEY[perm] || perm)
-                            .join(', ')}
-                        >
-                          <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-doff-subtle text-doff-slate border border-doff-border cursor-help">
-                            +{extraPermCount} modul
-                          </span>
-                        </AdminTooltip>
-                      )}
-                      {user.directPermissions.length > 0 && (
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-50 text-amber-800 border border-amber-200">
-                          +{user.directPermissions.length} khusus
-                        </span>
-                      )}
                     </div>
                   </td>
 
@@ -190,7 +135,7 @@ export const AdminUserTable: React.FC<AdminUserTableProps> = ({
                   <td className="p-3 text-left whitespace-nowrap">
                     <div className="inline-flex items-center gap-1.5">
                       <TableEditActionButton
-                        title="Edit User & RBAC"
+                        title="Edit User"
                         ariaLabel={`Edit ${user.name}`}
                         onClick={() => onEdit(user)}
                       />

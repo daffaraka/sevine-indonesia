@@ -1,23 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
-import {
-  AdminMenuKey,
-  AdminRoleItem,
-  AdminUserItem,
-  AdminUserMutationPayload,
-} from '../../types/AdminDashboardTypes';
+import { AdminUserItem } from '../../types/AdminDashboardTypes';
 import { AdminModal } from '../admin-shared/AdminModal';
 import { AdminButton } from '../admin-datatable/AdminButton';
-import { AdminUserRbacSelector } from './AdminUserRbacSelector';
+import { AdminSimpleUserPayload } from './AdminUsersSection';
 
 interface AdminUserFormModalProps {
   isOpen: boolean;
   editingUser: AdminUserItem | null;
   currentUserId?: string;
-  roles: AdminRoleItem[];
   onClose: () => void;
   onSave: (
-    payload: AdminUserMutationPayload,
+    payload: AdminSimpleUserPayload,
     editId: string | undefined,
     onSuccess: () => void,
   ) => void;
@@ -27,7 +21,6 @@ export const AdminUserFormModal: React.FC<AdminUserFormModalProps> = ({
   isOpen,
   editingUser,
   currentUserId,
-  roles,
   onClose,
   onSave,
 }) => {
@@ -36,8 +29,6 @@ export const AdminUserFormModal: React.FC<AdminUserFormModalProps> = ({
   const [password, setPassword] = useState('');
   const [passwordConfirmation, setPasswordConfirmation] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [selectedRoleIds, setSelectedRoleIds] = useState<string[]>([]);
-  const [directPermissions, setDirectPermissions] = useState<AdminMenuKey[]>([]);
   const [isActive, setIsActive] = useState(true);
   const [error, setError] = useState('');
 
@@ -53,32 +44,14 @@ export const AdminUserFormModal: React.FC<AdminUserFormModalProps> = ({
     if (editingUser) {
       setName(editingUser.name);
       setEmail(editingUser.email);
-      setSelectedRoleIds(editingUser.roleIds);
-      setDirectPermissions(editingUser.directPermissions);
       setIsActive(editingUser.isActive);
       return;
     }
 
     setName('');
     setEmail('');
-    setSelectedRoleIds(roles[0] ? [roles[0].id] : []);
-    setDirectPermissions([]);
     setIsActive(true);
-  }, [isOpen, editingUser, roles]);
-
-  const handleToggleRole = (roleId: string) => {
-    setSelectedRoleIds((prev) =>
-      prev.includes(roleId) ? prev.filter((id) => id !== roleId) : [...prev, roleId],
-    );
-  };
-
-  const handleToggleDirectPermission = (permission: AdminMenuKey) => {
-    setDirectPermissions((prev) =>
-      prev.includes(permission)
-        ? prev.filter((item) => item !== permission)
-        : [...prev, permission],
-    );
-  };
+  }, [isOpen, editingUser]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -102,16 +75,10 @@ export const AdminUserFormModal: React.FC<AdminUserFormModalProps> = ({
       setError('Konfirmasi kata sandi tidak cocok.');
       return;
     }
-    if (selectedRoleIds.length === 0) {
-      setError('Pilih minimal satu role RBAC untuk user ini.');
-      return;
-    }
 
-    const payload: AdminUserMutationPayload = {
+    const payload: AdminSimpleUserPayload = {
       name: name.trim(),
       email: email.trim().toLowerCase(),
-      roleIds: selectedRoleIds.map((id) => Number(id)),
-      directPermissions,
       isActive,
     };
 
@@ -126,9 +93,9 @@ export const AdminUserFormModal: React.FC<AdminUserFormModalProps> = ({
   return (
     <AdminModal
       isOpen={isOpen}
-      title={editingUser ? `Edit User: ${editingUser.name}` : 'Tambah User & Hak Akses RBAC'}
-      subtitle="Atur profil akun staf dan pilih role RBAC sesuai modul yang diizinkan."
-      maxWidthClass="max-w-2xl"
+      title={editingUser ? `Edit User: ${editingUser.name}` : 'Tambah Akun Admin'}
+      subtitle="Kelola profil akun admin yang dapat mengakses dashboard backoffice."
+      maxWidthClass="max-w-lg"
       onClose={onClose}
     >
       <form onSubmit={handleSubmit} className="space-y-4 text-xs">
@@ -145,7 +112,7 @@ export const AdminUserFormModal: React.FC<AdminUserFormModalProps> = ({
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Mis. Staff Katalog Sevine"
+              placeholder="Mis. Admin Katalog Sevine"
               className="w-full px-3 py-2 border border-doff-border rounded-lg focus:outline-none focus:border-doff-navy"
             />
           </div>
@@ -199,14 +166,6 @@ export const AdminUserFormModal: React.FC<AdminUserFormModalProps> = ({
             />
           </div>
         </div>
-
-        <AdminUserRbacSelector
-          roles={roles}
-          selectedRoleIds={selectedRoleIds}
-          directPermissions={directPermissions}
-          onToggleRole={handleToggleRole}
-          onToggleDirectPermission={handleToggleDirectPermission}
-        />
 
         <label
           className={`flex items-center gap-2 select-none ${

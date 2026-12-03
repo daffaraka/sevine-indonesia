@@ -32,7 +32,7 @@ class AdminInertiaFlowTest extends TestCase
         $admin = User::where('email', 'admin@sevine.co.id')->firstOrFail();
         $this->assertTrue($admin->hasRole('admin'));
 
-        // 2. Akses Dashboard & seluruh 8 halaman Inertia operasional (admin-only tanpa RBAC)
+        // 2. Akses Dashboard & seluruh 9 halaman Inertia operasional (termasuk Manajemen User, tanpa Role RBAC)
         $expectedPages = [
             '/admin'                => 'Admin/Overview',
             '/admin/monitoring'     => 'Admin/Monitoring',
@@ -42,6 +42,7 @@ class AdminInertiaFlowTest extends TestCase
             '/admin/careers'        => 'Admin/Careers',
             '/admin/events'         => 'Admin/Events',
             '/admin/collaborations' => 'Admin/Collaborations',
+            '/admin/users'          => 'Admin/Users',
         ];
 
         foreach ($expectedPages as $url => $component) {

@@ -63,6 +63,12 @@ export const ADMIN_MENU_DEFINITIONS: AdminMenuMeta[] = [
     title: 'Kemitraan & Klien Korporasi (B2B)',
     group: 'PUBLIKASI & REKRUTMEN',
   },
+  {
+    key: 'users',
+    label: 'Manajemen User',
+    title: 'Manajemen Akun Admin',
+    group: 'PENGATURAN',
+  },
 ];
 
 export const INITIAL_ADMIN_CATEGORIES: AdminCategoryItem[] = [

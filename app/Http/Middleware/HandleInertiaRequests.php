@@ -8,6 +8,7 @@ use App\Models\Event;
 use App\Models\Partner;
 use App\Models\Product;
 use App\Models\ProductCategory;
+use App\Models\User;
 use App\Models\VisitorSession;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -66,6 +67,7 @@ class HandleInertiaRequests extends Middleware
                 'careers'        => (string) Career::where('is_active', true)->count(),
                 'events'         => (string) Event::count(),
                 'collaborations' => (string) Partner::count(),
+                'users'          => (string) User::count(),
             ],
         ];
     }

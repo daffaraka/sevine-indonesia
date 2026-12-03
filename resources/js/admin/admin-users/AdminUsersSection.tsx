@@ -1,23 +1,25 @@
 import React, { useMemo, useState } from 'react';
-import {
-  AdminRoleItem,
-  AdminUserItem,
-  AdminUserMutationPayload,
-} from '../../types/AdminDashboardTypes';
+import { AdminUserItem } from '../../types/AdminDashboardTypes';
 import { AdminDatatablePagination } from '../admin-datatable/AdminDatatablePagination';
 import { AdminDeleteConfirmModal } from '../admin-shared/AdminDeleteConfirmModal';
 import { AdminUserToolbar } from './AdminUserToolbar';
 import { AdminUserTable, UserSortField } from './AdminUserTable';
 import { AdminUserFormModal } from './AdminUserFormModal';
 
+export interface AdminSimpleUserPayload {
+  name: string;
+  email: string;
+  password?: string;
+  password_confirmation?: string;
+  isActive: boolean;
+}
+
 interface AdminUsersSectionProps {
   users: AdminUserItem[];
-  roles: AdminRoleItem[];
   currentUserId?: string;
   externalSearch?: string;
-  canManageRoles: boolean;
   onSaveUser: (
-    payload: AdminUserMutationPayload,
+    payload: AdminSimpleUserPayload,
     editId: string | undefined,
     onSuccess: () => void,
   ) => void;
@@ -27,16 +29,13 @@ interface AdminUsersSectionProps {
 
 export const AdminUsersSection: React.FC<AdminUsersSectionProps> = ({
   users,
-  roles,
   currentUserId,
   externalSearch = '',
-  canManageRoles,
   onSaveUser,
   onToggleStatus,
   onDeleteUser,
 }) => {
   const [searchQuery, setSearchQuery] = useState(externalSearch);
-  const [selectedRoleId, setSelectedRoleId] = useState<string>('all');
   const [selectedStatus, setSelectedStatus] = useState<'all' | 'active' | 'inactive'>('all');
   const [sortField, setSortField] = useState<UserSortField>('name');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
@@ -64,21 +63,16 @@ export const AdminUsersSection: React.FC<AdminUsersSectionProps> = ({
     const query = (searchQuery || externalSearch).trim().toLowerCase();
 
     const filtered = users.filter((user) => {
-      const roleNames = user.roles.map((r) => r.name.toLowerCase()).join(' ');
       const matchesSearch =
         !query ||
         user.name.toLowerCase().includes(query) ||
-        user.email.toLowerCase().includes(query) ||
-        roleNames.includes(query);
-
-      const matchesRole =
-        selectedRoleId === 'all' || user.roleIds.includes(selectedRoleId);
+        user.email.toLowerCase().includes(query);
 
       const matchesStatus =
         selectedStatus === 'all' ||
         (selectedStatus === 'active' ? user.isActive : !user.isActive);
 
-      return matchesSearch && matchesRole && matchesStatus;
+      return matchesSearch && matchesStatus;
     });
 
     return filtered.sort((a, b) => {
@@ -88,7 +82,7 @@ export const AdminUsersSection: React.FC<AdminUsersSectionProps> = ({
           : a.name.localeCompare(b.name);
       return sortOrder === 'asc' ? comparison : -comparison;
     });
-  }, [users, searchQuery, externalSearch, selectedRoleId, selectedStatus, sortField, sortOrder]);
+  }, [users, searchQuery, externalSearch, selectedStatus, sortField, sortOrder]);
 
   const totalPages = Math.max(1, Math.ceil(filteredUsers.length / pageSize));
   const safePage = Math.min(currentPage, totalPages);
@@ -99,17 +93,10 @@ export const AdminUsersSection: React.FC<AdminUsersSectionProps> = ({
       <AdminUserToolbar
         totalCount={users.length}
         activeCount={activeCount}
-        roles={roles}
         searchQuery={searchQuery}
-        selectedRoleId={selectedRoleId}
         selectedStatus={selectedStatus}
-        canManageRoles={canManageRoles}
         onSearchChange={(value) => {
           setSearchQuery(value);
-          setCurrentPage(1);
-        }}
-        onRoleFilterChange={(value) => {
-          setSelectedRoleId(value);
           setCurrentPage(1);
         }}
         onStatusChange={(value) => {
@@ -152,7 +139,6 @@ export const AdminUsersSection: React.FC<AdminUsersSectionProps> = ({
         isOpen={isModalOpen}
         editingUser={editingUser}
         currentUserId={currentUserId}
-        roles={roles}
         onClose={() => setIsModalOpen(false)}
         onSave={onSaveUser}
       />
@@ -161,7 +147,7 @@ export const AdminUsersSection: React.FC<AdminUsersSectionProps> = ({
         isOpen={Boolean(deleteTarget)}
         title="Konfirmasi Hapus User"
         targetName={deleteTarget ? `${deleteTarget.name} (${deleteTarget.email})` : ''}
-        warningDetail="Akun user ini akan dihapus permanen beserta penugasan role RBAC miliknya dan tidak lagi dapat login."
+        warningDetail="Akun user ini akan dihapus permanen dan tidak lagi dapat login ke dashboard admin."
         onCancel={() => setDeleteTarget(null)}
         onConfirm={() => {
           if (!deleteTarget) return;
