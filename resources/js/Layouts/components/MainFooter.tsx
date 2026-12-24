@@ -10,7 +10,7 @@ interface MainFooterProps {
 
 export const MainFooter: React.FC<MainFooterProps> = ({ id = 'classic-main-footer', onNavigate }) => {
   return (
-    <footer id={id} className="bg-doff-navy text-slate-300 pt-16 pb-12 border-t border-slate-800">
+    <footer id={id} className="bg-doff-navy text-slate-300 pt-16 pb-20 lg:pb-12 border-t border-slate-800">
       <div className="w-full max-w-7xl 2xl:max-w-[1680px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800/80">
           {/* Kolom 1: Profil Brand */}
@@ -122,6 +122,24 @@ export const MainFooter: React.FC<MainFooterProps> = ({ id = 'classic-main-foote
             <span>Vision Achievement</span>
             <span>&bull;</span>
             <span>Never Give Up</span>
+          </div>
+        </div>
+
+        {/* Kredit Pengembang */}
+        <div className="mt-5 pt-4 border-t border-slate-800/70 flex flex-col items-center gap-1 text-center text-[11px] text-slate-500">
+          <div>
+            Developed by{' '}
+            <a
+              href="https://daffaraka-dev.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-300 hover:text-white font-medium underline-offset-4 hover:underline transition-colors"
+            >
+              Daffa Raka Mahendra (daffaraka-dev.com)
+            </a>
+          </div>
+          <div>
+            &amp; <span className="text-slate-300 font-medium">Sevine Team</span>
           </div>
         </div>
       </div>
