@@ -127,8 +127,8 @@ export const MainFooter: React.FC<MainFooterProps> = ({ id = 'classic-main-foote
 
         {/* Kredit Pengembang */}
         <div className="mt-5 pt-4 border-t border-slate-800/70 flex flex-col items-center gap-1 text-center text-[11px] text-slate-500">
+          <div>Developed By</div>
           <div>
-            Developed by{' '}
             <a
               href="https://daffaraka-dev.com"
               target="_blank"
@@ -136,9 +136,7 @@ export const MainFooter: React.FC<MainFooterProps> = ({ id = 'classic-main-foote
               className="text-slate-300 hover:text-white font-medium underline-offset-4 hover:underline transition-colors"
             >
               Daffa Raka Mahendra (daffaraka-dev.com)
-            </a>
-          </div>
-          <div>
+            </a>{' '}
             &amp; <span className="text-slate-300 font-medium">Sevine Team</span>
           </div>
         </div>
